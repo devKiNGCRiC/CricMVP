@@ -3,18 +3,48 @@
     Navigation graph: the map of every screen (destination) and the arrows between them (actions).
     Android Studio can show this file visually in the Design tab.
     startDestination = the first screen when the app opens.
-    New screens (New match, Scoring, Scorecard...) are added here task by task.
+
+    Safe Args reads this file and generates classes such as
+    NewMatchFragmentDirections.actionNewMatchToScoring(matchId), so a missing or wrongly-typed
+    argument is a compile error instead of a crash.
 -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homeFragment"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    app:startDestination="@id/homeFragment">
 
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.devking.cricmvp.ui.home.HomeFragment"
         android:label="@string/title_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_newMatch"
+            app:destination="@id/newMatchFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/newMatchFragment"
+        android:name="com.devking.cricmvp.ui.newmatch.NewMatchFragment"
+        android:label="@string/title_new_match"
+        tools:layout="@layout/fragment_new_match">
+        <!-- popUpTo ... inclusive: Back from scoring goes Home, not back into this form. -->
+        <action
+            android:id="@+id/action_newMatch_to_scoring"
+            app:destination="@id/scoringFragment"
+            app:popUpTo="@id/newMatchFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scoringFragment"
+        android:name="com.devking.cricmvp.ui.scoring.ScoringFragment"
+        android:label="@string/title_scoring"
+        tools:layout="@layout/fragment_scoring">
+        <argument
+            android:name="matchId"
+            app:argType="long" />
+    </fragment>
 
 </navigation>

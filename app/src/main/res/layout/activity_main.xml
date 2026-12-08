@@ -22,11 +22,16 @@
         android:background="@color/role_chakra_panel"
         app:liftOnScroll="false">
 
-        <!-- Style comes from the theme's toolbarStyle (navy, white Teko title). -->
+        <!--
+            Style comes from the theme's toolbarStyle (navy, white Teko title).
+            The Dark.ActionBar theme overlay makes the Up arrow and menu icons white:
+            the Navigation component draws the arrow using the toolbar's theme colours.
+        -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize" />
+            android:layout_height="?attr/actionBarSize"
+            android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar" />
 
         <!-- Signature tricolour stripe -->
         <View

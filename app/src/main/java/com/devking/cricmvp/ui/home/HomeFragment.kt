@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.devking.cricmvp.R
 import com.devking.cricmvp.databinding.FragmentHomeBinding
 
 /**
@@ -61,6 +63,14 @@ class HomeFragment : Fragment() {
         // FragmentHomeBinding was generated from fragment_home.xml by ViewBinding.
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // Navigate along the arrow declared in nav_graph.xml (home -> new match).
+        binding.newMatch.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_newMatch)
+        }
     }
 
     override fun onDestroyView() {

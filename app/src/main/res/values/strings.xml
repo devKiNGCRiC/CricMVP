@@ -7,8 +7,50 @@
 
     <!-- Screen titles (shown in the app bar by the Navigation component) -->
     <string name="title_home">CricMVP</string>
+    <string name="title_new_match">New match</string>
+    <string name="title_scoring">Scoring</string>
 
     <!-- Home -->
     <string name="home_empty_title">No matches yet</string>
     <string name="home_empty_body">Score your first match ball by ball. CricMVP picks the Player of the Match and makes a card for every player.</string>
+    <string name="action_new_match">New match</string>
+
+    <!-- New match: teams -->
+    <string name="team_1_hint">Team 1</string>
+    <string name="team_2_hint">Team 2</string>
+    <string name="versus">vs</string>
+    <!-- Format -->
+    <string name="overs_label">Overs</string>
+    <string name="players_label">Players a side</string>
+    <string name="decrease_overs">Fewer overs</string>
+    <string name="increase_overs">More overs</string>
+    <string name="decrease_players">Fewer players</string>
+    <string name="increase_players">More players</string>
+    <!-- Batting first and mode -->
+    <string name="batting_first_label">Batting first</string>
+    <string name="scoring_mode_label">Scoring mode</string>
+    <string name="mode_basic">Basic</string>
+    <string name="mode_pro">Pro</string>
+    <string name="mode_basic_help">Runs, extras and wickets. Fastest to score.</string>
+    <string name="mode_pro_help">Also tap where each shot went, for a wagon wheel on the scorecard and player cards.</string>
+    <!-- House rules -->
+    <string name="house_rules_label">House rules</string>
+    <string name="rule_last_man">Last man stands</string>
+    <string name="rule_last_man_help">The last batter keeps batting alone until out.</string>
+    <string name="rule_no_lbw">No LBW</string>
+    <string name="rule_no_lbw_help">LBW is never given.</string>
+    <string name="rule_one_tip">One-tip-one-hand</string>
+    <string name="rule_one_tip_help">A one-handed catch after one bounce is out.</string>
+    <!-- Players -->
+    <string name="players_section_label">Players</string>
+    <string name="players_section_help">Leave a name blank to use Player 1, Player 2…</string>
+    <string name="player_hint">Player %1$d</string>
+    <!-- Errors -->
+    <string name="error_team_blank">Enter a team name</string>
+    <string name="error_same_names">Use a different name from Team 1</string>
+    <!-- Action -->
+    <string name="action_start_match">Start match</string>
+
+    <!-- Scoring (temporary until Task 7) -->
+    <string name="scoring_placeholder">Match %1$d saved. Ball-by-ball scoring is the next step.</string>
 </resources>

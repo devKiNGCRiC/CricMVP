@@ -8,9 +8,9 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 
 ## Screenshots
 
-| Home (light) | Home (dark) |
-|---|---|
-| <img src="docs/screenshots/home-light.png" width="260" alt="Home screen in light mode"> | <img src="docs/screenshots/home-dark.png" width="260" alt="Home screen in dark mode"> |
+| Home (light) | Home (dark) | New match |
+|---|---|---|
+| <img src="docs/screenshots/home-light.png" width="260" alt="Home screen in light mode"> | <img src="docs/screenshots/home-dark.png" width="260" alt="Home screen in dark mode"> | <img src="docs/screenshots/new-match-light.png" width="260" alt="New match setup screen"> |
 
 More screens will be added as they are built.
 
@@ -23,15 +23,16 @@ More screens will be added as they are built.
 | Scoring engine: wickets, retirements, innings end, target, result, last man stands | ✅ Done, 17 unit tests |
 | Undo planner and wicket rules (Laws + house rules) | ✅ Done, 13 unit tests |
 | Room database and repository (4 tables, exported schema, cascade deletes) | ✅ Done, 4 instrumented tests |
-| New match screen | ⏳ Next |
-| Scoring, history and scorecard screens | Planned |
+| New match screen (validation, steppers, house rules, scoring mode) | ✅ Done, 11 unit tests |
+| Scoring screen | ⏳ Next |
+| History and scorecard screens | Planned |
 | Player of the Match, player cards, Pro mode | Planned |
 | Release (icon, signing, privacy policy, CI) | Planned |
 
 ## Features
 
 - [x] Material 3 design system based on the Indian tricolour, with light and dark mode
-- [ ] Match setup: team names, overs, players, who bats first
+- [x] Match setup: team names, overs, players, who bats first, Basic or Pro mode
 - [ ] Ball-by-ball scoring: runs, wides, no-balls, byes, leg-byes, all wicket types, strike rotation, overs, target, result
 - [ ] Unlimited undo, including a wicket together with the batter who came in after it
 - [ ] Crash-safe: a match in progress resumes exactly where it stopped
@@ -39,7 +40,7 @@ More screens will be added as they are built.
 - [ ] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate
 - [ ] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match
 - [ ] **Pro scoring mode**: tap where each shot went, and see a wagon wheel on the scorecard and cards
-- [ ] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch
+- [ ] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch (chosen at match setup; applied while scoring)
 
 ## Tech stack
 
@@ -102,7 +103,7 @@ For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the pl
    ```
 3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
 
-Run the unit tests (40 so far, on the plain JVM, no emulator needed):
+Run the unit tests (51 so far, on the plain JVM, no emulator needed):
 
 ```bash
 ./gradlew test

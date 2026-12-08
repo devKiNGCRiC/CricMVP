@@ -1,33 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Home screen (placeholder for now; Task 8 turns it into the match history list).
-    Material guideline: 8dp spacing grid. Screen margins are 24dp here, gaps between
-    related lines 8dp. Text is left-aligned, which reads faster than centred text.
+    Home screen (Task 8 turns it into the match history list).
+    Material guideline: an Extended FAB holds the screen's main action ("New match"),
+    bottom-right with 16dp margins. In Material 3 it uses the primary container colour:
+    saffron with navy text in this theme.
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:paddingStart="24dp"
-    android:paddingTop="48dp"
-    android:paddingEnd="24dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/empty_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/home_empty_title"
-        android:textAppearance="?attr/textAppearanceHeadlineLarge"
-        android:textColor="?attr/colorOnSurface" />
-
-    <TextView
-        android:id="@+id/empty_body"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:maxWidth="480dp"
-        android:text="@string/home_empty_body"
-        android:textAppearance="?attr/textAppearanceBodyLarge"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="48dp"
+        android:paddingEnd="24dp">
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/empty_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/home_empty_title"
+            android:textAppearance="?attr/textAppearanceHeadlineLarge"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/empty_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:maxWidth="480dp"
+            android:text="@string/home_empty_body"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/new_match"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:text="@string/action_new_match"
+        app:icon="@drawable/ic_add" />
+</FrameLayout>

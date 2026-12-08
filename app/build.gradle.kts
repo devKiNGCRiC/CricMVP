@@ -10,6 +10,23 @@ plugins {
     alias(libs.plugins.navigation.safeargs)
 }
 
+import java.util.Properties
+
+/*
+ * RELEASE SIGNING. Play Store builds must be signed with your private upload key. The key's
+ * passwords must never be in Git, so they live in keystore.properties (git-ignored, see
+ * keystore.properties.example). If the file is missing - on GitHub Actions or on someone else's
+ * clone - the release build is simply left unsigned instead of failing, so everyone can still build.
+ *
+ * KOTLIN NOTE - `apply { }` runs the block on the new object and returns that object, so the
+ * Properties are created and loaded in one expression. `use { }` closes the stream afterwards
+ * (Java's try-with-resources).
+ */
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+    if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.devking.cricmvp"
     compileSdk {
@@ -26,11 +43,26 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (keystorePropsFile.exists()) signingConfig = signingConfigs.getByName("release")
+            // R8 shrinks and obfuscates the release build (smaller download, harder to copy).
             optimization {
+                // Whole-app optimisation. The template's experimental `packageScope` (optimise only
+                // androidx / kotlin packages) made a release build that crashed on launch with an
+                // IllegalAccessError, so it is not used.
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }
@@ -42,6 +74,8 @@ android {
         // ViewBinding generates a class per XML layout (activity_main.xml -> ActivityMainBinding)
         // with a typed field for every view that has an id. No more findViewById or casts.
         viewBinding = true
+        // BuildConfig: a generated class holding VERSION_NAME / VERSION_CODE, shown on the About screen.
+        buildConfig = true
     }
 }
 

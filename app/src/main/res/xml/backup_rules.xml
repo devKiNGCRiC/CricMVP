@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Auto Backup for Android 7.0 - 11 (Android 12+ reads data_extraction_rules.xml instead).
+    The match database is backed up so a user's matches follow them to a new phone, through
+    their own Google account backup. Nothing is sent to the developer. The card images in
+    cache/ are never backed up (Android skips the cache folder) and are re-made on demand.
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <include domain="database" path="." />
 </full-backup-content>

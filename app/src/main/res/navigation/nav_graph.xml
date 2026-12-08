@@ -31,6 +31,9 @@
         <action
             android:id="@+id/action_home_to_result"
             app:destination="@id/resultFragment" />
+        <action
+            android:id="@+id/action_home_to_about"
+            app:destination="@id/aboutFragment" />
     </fragment>
 
     <fragment
@@ -94,5 +97,11 @@
             android:name="matchId"
             app:argType="long" />
     </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.devking.cricmvp.ui.about.AboutFragment"
+        android:label="@string/title_about"
+        tools:layout="@layout/fragment_about" />
 
 </navigation>

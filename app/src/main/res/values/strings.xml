@@ -306,4 +306,22 @@
     <string name="scorecard_wheel_key">Yellow 4 · Saffron 6 · Red caught</string>
     <string name="a11y_wagon_wheel">Wagon wheel for %1$s: %2$s</string>
     <string name="a11y_wagon_wheel_shot">%1$d to %2$s</string>
+
+    <!-- About (Task 12) -->
+    <string name="title_about">About</string>
+    <string name="about_tagline">Gully cricket scorer with a fair Player of the Match</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_offline">CricMVP works fully offline. It has no account, no ads and no internet permission: every match stays on this phone.</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_privacy_summary">No personal data is collected or shared</string>
+    <string name="about_source">Source code</string>
+    <string name="about_source_summary">github.com/devKiNGCRiC/CricMVP</string>
+    <string name="about_licence">Licence</string>
+    <string name="about_licence_summary">MIT License, free to read and reuse</string>
+    <string name="about_fonts">Fonts: Teko and Hind, under the SIL Open Font License.</string>
+    <string name="about_made_by">Made by Raj Roy</string>
+    <string name="about_no_browser">No app found to open this link</string>
+    <string name="url_privacy" translatable="false">https://github.com/devKiNGCRiC/CricMVP/blob/main/docs/privacy-policy.md</string>
+    <string name="url_source" translatable="false">https://github.com/devKiNGCRiC/CricMVP</string>
+    <string name="url_licence" translatable="false">https://github.com/devKiNGCRiC/CricMVP/blob/main/LICENSE</string>
 </resources>

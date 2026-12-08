@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Icon for Android 7.0 - 7.1 (API 24-25), which have no adaptive icons. Android 8+ picks
+    mipmap-anydpi-v26 instead (a "-v26" folder wins on API 26 and above).
+    It is a vector, so one file is sharp at every screen density: no PNG per density needed.
+    The art is the front layer's, enlarged 1.4x inside a navy circle, because an old-style icon
+    fills its whole square instead of only the middle 66 dp.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/chakra_navy"
+        android:pathData="M2,54a52,52 0 1,0 104,0a52,52 0 1,0 -104,0" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.4"
+        android:scaleY="1.4">
+        <path
+            android:fillColor="@color/ball_wicket"
+            android:pathData="M29,55a21,21 0 1,0 42,0a21,21 0 1,0 -42,0" />
+        <group
+            android:pivotX="50"
+            android:pivotY="55"
+            android:rotation="-35">
+            <path
+                android:pathData="M47,34.2Q55,55 47,75.8"
+                android:strokeWidth="1.6"
+                android:strokeColor="@color/white"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M53,34.2Q61,55 53,75.8"
+                android:strokeWidth="1.6"
+                android:strokeColor="@color/white"
+                android:strokeLineCap="round" />
+        </group>
+        <path
+            android:fillColor="@color/ball_four"
+            android:pathData="M70,26.5L72.12,32.09L78.08,32.37L73.42,36.11L75,41.88L70,38.6L65,41.88L66.58,36.11L61.92,32.37L67.88,32.09Z"
+            android:strokeWidth="1.5"
+            android:strokeColor="@color/chakra_navy"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="@color/saffron"
+            android:pathData="M44,80.5h6.67v2.5h-6.67z" />
+        <path
+            android:fillColor="@color/white"
+            android:pathData="M50.67,80.5h6.66v2.5h-6.66z" />
+        <path
+            android:fillColor="@color/india_green"
+            android:pathData="M57.33,80.5h6.67v2.5h-6.67z" />
+    </group>
+</vector>

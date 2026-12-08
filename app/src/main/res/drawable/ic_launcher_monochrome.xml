@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Themed icon (Android 13+): when the user turns on "Themed icons", the system paints every
+    non-transparent pixel of this layer in one colour from their wallpaper. A filled ball
+    would hide its white seam, so here the ball is an outline and the seam stays visible.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M30.5,55a19.5,19.5 0 1,0 39,0a19.5,19.5 0 1,0 -39,0"
+        android:strokeWidth="3"
+        android:strokeColor="#FFFFFFFF" />
+    <group
+        android:pivotX="50"
+        android:pivotY="55"
+        android:rotation="-35">
+        <path
+            android:pathData="M47,34.2Q55,55 47,75.8"
+            android:strokeWidth="2"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M53,34.2Q61,55 53,75.8"
+            android:strokeWidth="2"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" />
+    </group>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M70,26.5L72.12,32.09L78.08,32.37L73.42,36.11L75,41.88L70,38.6L65,41.88L66.58,36.11L61.92,32.37L67.88,32.09Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M44,80.5h20v2.5h-20z" />
+</vector>

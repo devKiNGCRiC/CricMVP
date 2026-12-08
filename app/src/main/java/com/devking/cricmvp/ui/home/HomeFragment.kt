@@ -2,8 +2,12 @@ package com.devking.cricmvp.ui.home
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -83,6 +87,8 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.history.adapter = adapter
+        // The ⋮ menu (About) shows only while Home is on screen: the menu is tied to this view's lifecycle.
+        requireActivity().addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
 
         binding.newMatch.setOnClickListener {
             // One live match at a time: scoring two at once in a gully game is almost always a
@@ -136,6 +142,18 @@ class HomeFragment : Fragment() {
             MatchStatus.ABANDONED -> HomeFragmentDirections.actionHomeToScorecard(row.id)
         }
         findNavController().navigate(action)
+    }
+
+    private val menuProvider = object : MenuProvider {
+        override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) = menuInflater.inflate(R.menu.menu_home, menu)
+
+        override fun onMenuItemSelected(menuItem: MenuItem): Boolean = when (menuItem.itemId) {
+            R.id.action_about -> {
+                findNavController().navigate(R.id.action_home_to_about)
+                true
+            }
+            else -> false
+        }
     }
 
     fun resume(matchId: Long) {

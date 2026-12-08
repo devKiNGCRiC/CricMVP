@@ -58,9 +58,12 @@
         <item name="textAppearanceLabelLarge">@style/TextAppearance.CricMVP.LabelLarge</item>
         <item name="textAppearanceLabelMedium">@style/TextAppearance.CricMVP.LabelMedium</item>
         <item name="textAppearanceLabelSmall">@style/TextAppearance.CricMVP.LabelSmall</item>
-        <!-- Plain TextViews without a textAppearance still get Hind -->
-        <item name="android:fontFamily">@font/hind_regular</item>
-        <item name="fontFamily">@font/hind_regular</item>
+        <!--
+            Default for plain TextViews: Body Medium (Hind). Set as a TextView STYLE, not as a
+            theme-wide fontFamily: a theme fontFamily would override every textAppearance,
+            so headings would lose Teko. (Priority: view attribute > style > textAppearance > theme.)
+        -->
+        <item name="android:textViewStyle">@style/Widget.CricMVP.TextView</item>
 
         <!--
             Shapes: corner size follows hierarchy instead of one radius everywhere.
@@ -102,6 +105,10 @@
         <item name="iconTint">@color/button_primary_text</item>
         <item name="android:textAppearance">@style/TextAppearance.CricMVP.LabelLarge</item>
         <item name="android:minHeight">52dp</item>
+    </style>
+
+    <style name="Widget.CricMVP.TextView" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.CricMVP.BodyMedium</item>
     </style>
 
     <!-- App bar: chakra navy panel with a white Teko title. -->

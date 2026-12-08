@@ -64,6 +64,9 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
+    // Kotlin coroutines (suspend functions, Flow). Pinned so app and test versions match.
+    implementation(libs.kotlinx.coroutines.android)
+
     // Jetpack Lifecycle (ViewModel, lifecycleScope / repeatOnLifecycle)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

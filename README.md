@@ -22,8 +22,9 @@ More screens will be added as they are built.
 | Scoring engine: runs, extras, overs, strike rotation | ✅ Done, 10 unit tests |
 | Scoring engine: wickets, retirements, innings end, target, result, last man stands | ✅ Done, 17 unit tests |
 | Undo planner and wicket rules (Laws + house rules) | ✅ Done, 13 unit tests |
-| Room database and repository | ⏳ Next |
-| New match, scoring, history and scorecard screens | Planned |
+| Room database and repository (4 tables, exported schema, cascade deletes) | ✅ Done, 4 instrumented tests |
+| New match screen | ⏳ Next |
+| Scoring, history and scorecard screens | Planned |
 | Player of the Match, player cards, Pro mode | Planned |
 | Release (icon, signing, privacy policy, CI) | Planned |
 
@@ -101,10 +102,16 @@ For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the pl
    ```
 3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
 
-Run the unit tests (40 so far, all on the plain JVM, no emulator needed):
+Run the unit tests (40 so far, on the plain JVM, no emulator needed):
 
 ```bash
 ./gradlew test
+```
+
+Run the database tests (4, on a running emulator or a connected phone):
+
+```bash
+./gradlew connectedDebugAndroidTest
 ```
 
 ## Licence

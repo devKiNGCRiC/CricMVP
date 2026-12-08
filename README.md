@@ -20,6 +20,10 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 |---|---|---|
 | <img src="docs/screenshots/home-history.png" width="260" alt="Home with a Resume banner for the live match and past matches below"> | <img src="docs/screenshots/result-potm.png" width="260" alt="Result screen with the Player of the Match and the points breakdown"> | <img src="docs/screenshots/scorecard.png" width="260" alt="Scorecard tab with batting, extras, fall of wickets and bowling"> |
 
+| Player cards | The shared image (1080 × 1350) |
+|---|---|
+| <img src="docs/screenshots/player-cards.png" width="260" alt="Player cards screen: swipe through a card for every player, with a Share button"> | <img src="docs/screenshots/player-card.png" width="260" alt="Gold Player of the Match card with the score, name, points breakdown and result"> |
+
 More screens will be added as they are built.
 
 ## Progress
@@ -35,8 +39,8 @@ More screens will be added as they are built.
 | Scoring screen (ball-by-ball pad, sheets, undo, landscape, survives process death) | ✅ Done, 17 unit tests |
 | History and scorecard screens (resume banner, delete, tab per innings) | ✅ Done, 14 unit tests |
 | Player of the Match and the result screen | ✅ Done, 14 unit tests |
-| Shareable player cards | ⏳ Next |
-| Pro mode (wagon wheel) | Planned |
+| Shareable player cards (1080 × 1350 image, shared through the system share sheet) | ✅ Done, 7 unit tests |
+| Pro mode (wagon wheel) | ⏳ Next |
 | Release (icon, signing, privacy policy, CI) | Planned |
 
 ## Features
@@ -48,7 +52,7 @@ More screens will be added as they are built.
 - [x] Crash-safe: every ball is saved the moment it is tapped, and scoring survives rotation and the app being killed; a "Resume" banner on Home takes you straight back
 - [x] Match history and a full scorecard (batting with dismissals like "c Ravi b Amit", bowling, extras, fall of wickets)
 - [x] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate, with every point shown on the result screen
-- [ ] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match
+- [x] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match. Each card is drawn offscreen at a fixed 1080 × 1350, the 4:5 shape WhatsApp status and Instagram show in full, and shared as a PNG to any app
 - [ ] **Pro scoring mode**: tap where each shot went, and see a wagon wheel on the scorecard and cards
 - [x] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch
 
@@ -113,7 +117,7 @@ For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the pl
    ```
 3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
 
-Run the unit tests (96 so far, on the plain JVM, no emulator needed):
+Run the unit tests (103 so far, on the plain JVM, no emulator needed):
 
 ```bash
 ./gradlew test

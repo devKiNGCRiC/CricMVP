@@ -259,4 +259,26 @@
     <string name="action_scorecard">Scorecard</string>
     <string name="action_see_result">See result</string>
     <string name="result_no_potm">No Player of the Match for an abandoned game.</string>
+
+    <!-- Player cards -->
+    <string name="title_player_cards">Player cards</string>
+    <string name="action_player_cards">Player cards</string>
+    <string name="action_share_card">Share card</string>
+    <string name="share_card_chooser">Share %1$s’s card</string>
+    <string name="share_card_failed">Couldn’t make the card image. Try again.</string>
+    <string name="card_page">%1$d of %2$d</string>
+    <string name="card_wordmark">CricMVP</string>
+    <string name="card_potm_ribbon">PLAYER OF THE MATCH</string>
+    <string name="card_points">%1$s pts</string>
+    <string name="card_caption_batting">runs (balls)</string>
+    <string name="card_caption_bowling">wickets/runs in %1$s overs</string>
+    <string name="card_stat_strike_rate">Strike rate</string>
+    <string name="card_stat_boundaries">4s / 6s</string>
+    <string name="card_stat_bowling">Bowling</string>
+    <string name="card_stat_batting">Batting</string>
+    <string name="card_stat_overs">Overs</string>
+    <string name="card_stat_economy">Economy</string>
+    <string name="card_stat_fielding">Dismissals in the field</string>
+    <string name="a11y_card">%1$s, %2$s: %3$s, %4$s points</string>
+    <string name="cards_empty">No one batted or bowled in this match, so there are no cards.</string>
 </resources>

@@ -70,6 +70,19 @@
         <action
             android:id="@+id/action_result_to_scorecard"
             app:destination="@id/scorecardFragment" />
+        <action
+            android:id="@+id/action_result_to_cards"
+            app:destination="@id/playerCardsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/playerCardsFragment"
+        android:name="com.devking.cricmvp.ui.cards.PlayerCardsFragment"
+        android:label="@string/title_player_cards"
+        tools:layout="@layout/fragment_player_cards">
+        <argument
+            android:name="matchId"
+            app:argType="long" />
     </fragment>
 
     <fragment

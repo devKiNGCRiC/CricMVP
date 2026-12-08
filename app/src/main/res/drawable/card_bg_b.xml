@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player card background: the side's colour, deepened, fading through Chakra navy into black. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <gradient
+        android:angle="300"
+        android:centerColor="#FF06113D"
+        android:endColor="#FF000000"
+        android:startColor="#FF0B4207"
+        android:type="linear" />
+</shape>

@@ -43,6 +43,10 @@ class ResultFragment : Fragment() {
             val matchId = ResultFragmentArgs.fromBundle(requireArguments()).matchId
             findNavController().navigate(ResultFragmentDirections.actionResultToScorecard(matchId))
         }
+        binding.cardsButton.setOnClickListener {
+            val matchId = ResultFragmentArgs.fromBundle(requireArguments()).matchId
+            findNavController().navigate(ResultFragmentDirections.actionResultToCards(matchId))
+        }
         binding.homeButton.setOnClickListener {
             // Pop everything above Home (result, and scoring if we came from there).
             findNavController().popBackStack(R.id.homeFragment, false)

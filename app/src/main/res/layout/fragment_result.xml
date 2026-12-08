@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Result screen: who won (navy band), the Player of the Match (gold-edged card) with every point
-    of the formula listed, the next best performers, then the way on: Scorecard / Back to Home.
-    Material: one filled button for the main next step, a text button for the quiet one.
+    of the formula listed, the next best performers, then the way on: Player cards / Scorecard / Back to Home.
+    Material: button emphasis follows importance: filled (Player cards), outlined (Scorecard), text (Home).
     The gold edge is the only gold on screen, so the eye lands on the Player of the Match first.
 -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
@@ -196,12 +196,22 @@
             android:showDividers="middle" />
 
         <Button
-            android:id="@+id/scorecard_button"
+            android:id="@+id/cards_button"
             style="@style/Widget.CricMVP.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="28dp"
+            android:text="@string/action_player_cards"
+            app:icon="@drawable/ic_share" />
+
+        <Button
+            android:id="@+id/scorecard_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
             android:text="@string/action_scorecard" />
 
         <Button

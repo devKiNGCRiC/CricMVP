@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two dashed rings: a cricket ball's seam stitches, drawn big and faint in the card's corner.
+     White, made faint by the view's alpha. (Tinting it filled the whole oval, so it stays white.) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <stroke android:width="3dp" android:color="#FFFFFFFF" android:dashGap="7dp" android:dashWidth="4dp" />
+        </shape>
+    </item>
+    <item android:bottom="22dp" android:left="22dp" android:right="22dp" android:top="22dp">
+        <shape android:shape="oval">
+            <stroke android:width="3dp" android:color="#FFFFFFFF" android:dashGap="7dp" android:dashWidth="4dp" />
+        </shape>
+    </item>
+</layer-list>

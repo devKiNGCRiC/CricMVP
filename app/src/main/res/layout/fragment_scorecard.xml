@@ -138,6 +138,42 @@
                     android:textColor="?attr/colorOnSurfaceVariant"
                     tools:text="Yet to bat: Surya, Hardik" />
 
+                <!-- Pro matches: a wagon wheel per batter, side by side (tiles added in code) -->
+                <LinearLayout
+                    android:id="@+id/wheels_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        style="@style/Widget.CricMVP.SectionHeading"
+                        android:layout_marginTop="24dp"
+                        android:text="@string/scorecard_wagon_wheels" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/scorecard_wheel_key"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:clipToPadding="false"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/wheels"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+                </LinearLayout>
+
                 <TextView
                     style="@style/Widget.CricMVP.SectionHeading"
                     android:layout_marginTop="24dp"

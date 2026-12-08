@@ -23,7 +23,10 @@ import com.devking.cricmvp.domain.model.LogItem
 import com.devking.cricmvp.domain.model.MatchState
 import com.devking.cricmvp.domain.model.MatchStatus
 import com.devking.cricmvp.domain.model.Phase
+import com.devking.cricmvp.domain.model.ScoringMode
+import com.devking.cricmvp.domain.model.ShotZone
 import com.devking.cricmvp.domain.model.Team
+import com.devking.cricmvp.domain.model.WicketDetail
 import com.devking.cricmvp.domain.model.WicketType
 import com.devking.cricmvp.ui.common.StringProvider
 import com.devking.cricmvp.ui.common.toText
@@ -48,7 +51,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * The ViewModel never adds runs itself. It only appends to the log; the engine does the maths.
  */
 class ScoringViewModel(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val store: MatchStore,
     private val strings: StringProvider,
 ) : ViewModel() {
@@ -76,6 +79,9 @@ class ScoringViewModel(
     private var lastScoreTexts: Pair<String?, String?>? = null
     private var completedLog: List<LogItem>? = null
 
+    /** The match just finished, but the result waits until the winning shot's zone is answered. */
+    private var resultPending = false
+
     init {
         viewModelScope.launch {
             store.observeMatch(matchId).collect { snap -> onSnapshot(snap) }
@@ -94,6 +100,7 @@ class ScoringViewModel(
                 status = snap.status,
                 resultText = snap.resultText,
                 logSize = snap.log.size,
+                zoneBall = zonePrompt(snap),
             )
         }
         latest.value = snap
@@ -115,8 +122,64 @@ class ScoringViewModel(
             val potm = PotmCalculator.playerOfTheMatch(state, snap.log, snap.players)
             store.complete(matchId, text, potm)
             // Only here, at the moment of finishing: opening an old finished match must not jump away.
+            resultPending = true
+        }
+        showResultIfReady()
+    }
+
+    /** Open the result once the match is finished AND no zone question is still open. */
+    private suspend fun showResultIfReady() {
+        if (resultPending && _uiState.value.zoneFor == null) {
+            resultPending = false
             _showResult.send(Unit)
         }
+    }
+
+    // ------------------------------------------------------------------------------------------
+    // Pro mode: where did the shot go?
+    // The ball is saved the moment it is tapped (a crash never loses it); the zone is filled in
+    // just after. The question is STATE, not an event, so it survives rotation and process death:
+    // "the last item in the log is a Pro shot without a zone, newer than any ball already answered".
+    // ------------------------------------------------------------------------------------------
+
+    private fun zonePrompt(snap: MatchSnapshot): Delivery? {
+        if (snap.config.scoringMode != ScoringMode.PRO) return null
+        // KOTLIN NOTE - `as? Delivery` is a SAFE cast: null instead of a ClassCastException when the
+        // last item is an event. Java: `x instanceof Delivery ? (Delivery) x : null`.
+        val last = snap.log.lastOrNull() as? Delivery ?: return null
+        val wantsZone = last.runsOffBat > 0 || last.wicketType == WicketType.CAUGHT
+        // Database ids only grow (AUTOINCREMENT), so "newer than the last answered ball" means a
+        // ball nobody has been asked about yet. After an Undo, the ball before is not asked again.
+        val lastAnswered = savedStateHandle.get<Long>(KEY_ANSWERED_ZONE) ?: 0L
+        if (!wantsZone || last.shotZone != null || last.id <= lastAnswered) return null
+        return last
+    }
+
+    /** Save where the shot went. */
+    fun setZone(zone: ShotZone) {
+        val ballId = closeZoneQuestion() ?: return
+        viewModelScope.launch {
+            store.setShotZone(matchId, ballId, zone)
+            showResultIfReady()
+        }
+    }
+
+    /** "Skip": leave this ball without a zone. */
+    fun skipZone() {
+        closeZoneQuestion() ?: return
+        viewModelScope.launch { showResultIfReady() }
+    }
+
+    /**
+     * Mark the waiting ball as answered and close the question NOW, not when the database write
+     * comes back: Room can emit the old log in between (e.g. after the score text is saved), and
+     * that must not reopen the sheet. Kept in the SavedStateHandle, so it also survives process death.
+     */
+    private fun closeZoneQuestion(): Long? {
+        val ballId = _uiState.value.zoneFor ?: return null
+        savedStateHandle[KEY_ANSWERED_ZONE] = ballId
+        _uiState.update { it.copy(zoneBall = null) }
+        return ballId
     }
 
     private fun scoreTexts(state: MatchState): Pair<String?, String?> {
@@ -197,6 +260,7 @@ class ScoringViewModel(
         runsCompleted: Int,
         wide: Boolean,
         noBall: Boolean,
+        detail: WicketDetail? = null, // Pro mode: which stump, for bowled or LBW
     ) = act(inPlay) { snap, innings ->
         if (type !in WicketRules.allowed(snap.config, wide, noBall)) return@act null
         // KOTLIN NOTE - `return@act null` leaves only this lambda (a "labelled return"), not recordWicket.
@@ -210,6 +274,7 @@ class ScoringViewModel(
                 wicketType = type,
                 dismissedPlayerId = if (type == WicketType.RUN_OUT) dismissedId ?: innings.strikerId else innings.strikerId,
                 fielderId = fielderId,
+                wicketDetail = detail.takeIf { type == WicketType.BOWLED || type == WicketType.LBW },
             ),
         )
         snap.log.size + 1
@@ -264,6 +329,7 @@ class ScoringViewModel(
 
     companion object {
         private const val SAVE_TIMEOUT_MS = 3_000L
+        private const val KEY_ANSWERED_ZONE = "answeredZone"
 
         val Factory = viewModelFactory {
             initializer {

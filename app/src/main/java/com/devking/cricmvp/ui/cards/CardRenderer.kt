@@ -49,6 +49,7 @@ object CardRenderer {
         val cardContext = fixedDensity(context)
         val binding = ViewPlayerCardBinding.inflate(LayoutInflater.from(cardContext))
         bind(binding, data, cardContext)
+        shrinkToFit(binding, cardContext)
 
         val root = binding.root
         root.measure(
@@ -103,6 +104,23 @@ object CardRenderer {
         return ContextThemeWrapper(context.createConfigurationContext(config), R.style.Theme_CricMVP)
     }
 
+    /**
+     * Nothing may fall off the bottom of the card. Measure the content at its natural height; while
+     * it is taller than the card, shrink the headline (the only flexible element), down to 48sp.
+     * This covers every combination at once: a wagon wheel, a 2-line result, a long name.
+     */
+    private fun shrinkToFit(b: ViewPlayerCardBinding, context: Context) {
+        val minPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 48f, context.resources.displayMetrics)
+        val width = View.MeasureSpec.makeMeasureSpec(WIDTH_PX, View.MeasureSpec.EXACTLY)
+        val natural = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        while (true) {
+            b.content.measure(width, natural)
+            val size = b.headline.textSize
+            if (b.content.measuredHeight <= HEIGHT_PX || size <= minPx) return
+            b.headline.setTextSize(TypedValue.COMPLEX_UNIT_PX, maxOf(minPx, size - 4f))
+        }
+    }
+
     /** The largest size from [maxPx] down to [minPx], in 1 px steps, at which [text] fits [widthPx]. */
     private fun fitTextSize(view: TextView, text: String, widthPx: Float, minPx: Float, maxPx: Float): Float {
         // KOTLIN NOTE - `TextPaint(view.paint)` copies the paint (font, letter spacing) so
@@ -151,6 +169,9 @@ object CardRenderer {
         b.topSpace.isVisible = data.isPotm
         b.teamTop.isVisible = !data.isPotm
         b.team.isVisible = data.isPotm
+        // Pro matches: a mini wagon wheel of this player's shots (bowlers who didn't bat have none).
+        b.wheel.isVisible = data.shots.isNotEmpty()
+        b.wheel.setShots(data.shots)
         b.teamTop.text = data.teamName
         b.teamTop.setTextColor(accent)
         b.team.text = data.teamName

@@ -21,6 +21,8 @@ import com.devking.cricmvp.R
 import com.devking.cricmvp.databinding.FragmentScorecardBinding
 import com.devking.cricmvp.databinding.ItemBattingRowBinding
 import com.devking.cricmvp.databinding.ItemBowlingRowBinding
+import com.devking.cricmvp.databinding.ItemWagonWheelBinding
+import com.devking.cricmvp.ui.common.labelRes
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.launch
@@ -107,9 +109,29 @@ class ScorecardFragment : Fragment() {
         binding.fallOfWickets.text =
             card.fallOfWickets.joinToString(", ").ifEmpty { getString(R.string.scorecard_no_wickets) }
 
+        renderWheels(state, card)
+
         binding.bowling.removeAllViews()
         bowlingRow(binding.bowling).header()
         card.bowling.forEach { row -> bowlingRow(binding.bowling).bind(row) }
+    }
+
+    /** Pro matches: one small wagon wheel per batter who has at least one placed shot. */
+    private fun renderWheels(state: ScorecardUiState, card: InningsCard) {
+        val batters = if (state.isPro) card.batting.filter { it.shots.isNotEmpty() } else emptyList()
+        binding.wheelsSection.isVisible = batters.isNotEmpty()
+        binding.wheels.removeAllViews()
+        for (row in batters) {
+            val tile = ItemWagonWheelBinding.inflate(layoutInflater, binding.wheels, true)
+            tile.wheel.setShots(row.shots)
+            tile.name.text = row.name
+            tile.figures.text = getString(R.string.scorecard_wheel_caption, row.runs, row.balls)
+            // TalkBack can't see a drawing, so describe it: "Wagon wheel for Rohit: 4 to Cover, 1 to Point".
+            val spoken = row.shots.joinToString(", ") { (zone, runs) ->
+                getString(R.string.a11y_wagon_wheel_shot, runs, getString(zone.labelRes()))
+            }
+            tile.wheel.contentDescription = getString(R.string.a11y_wagon_wheel, row.name, spoken)
+        }
     }
 
     // Inflate a row straight into its container (attachToParent = true).

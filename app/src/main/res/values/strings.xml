@@ -281,4 +281,29 @@
     <string name="card_stat_fielding">Dismissals in the field</string>
     <string name="a11y_card">%1$s, %2$s: %3$s, %4$s points</string>
     <string name="cards_empty">No one batted or bowled in this match, so there are no cards.</string>
+
+    <!-- Pro mode: shot zones, the zone picker and the wagon wheel (Task 11) -->
+    <string name="zone_third_man">Third man</string>
+    <string name="zone_point">Point</string>
+    <string name="zone_cover">Cover</string>
+    <string name="zone_mid_off">Mid-off</string>
+    <string name="zone_mid_on">Mid-on</string>
+    <string name="zone_mid_wicket">Midwicket</string>
+    <string name="zone_square_leg">Square leg</string>
+    <string name="zone_fine_leg">Fine leg</string>
+    <string name="sheet_zone_title">Where did it go?</string>
+    <string name="sheet_zone_runs">%1$s · %2$s</string>
+    <string name="sheet_zone_caught">%1$s · caught</string>
+    <string name="sheet_zone_help">Tap the part of the field. The bowler is at the top; off side on the right.</string>
+    <string name="action_skip">Skip</string>
+    <string name="a11y_zone_picker">Field: pick where the shot went</string>
+    <string name="sheet_which_stump">Which stump? (optional)</string>
+    <string name="stump_off">Off</string>
+    <string name="stump_middle">Middle</string>
+    <string name="stump_leg">Leg</string>
+    <string name="scorecard_wagon_wheels">Wagon wheels</string>
+    <string name="scorecard_wheel_caption">%1$d (%2$d)</string>
+    <string name="scorecard_wheel_key">Yellow 4 · Saffron 6 · Red caught</string>
+    <string name="a11y_wagon_wheel">Wagon wheel for %1$s: %2$s</string>
+    <string name="a11y_wagon_wheel_shot">%1$d to %2$s</string>
 </resources>

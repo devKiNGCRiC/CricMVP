@@ -1,5 +1,6 @@
 package com.devking.cricmvp.ui.scoring
 
+import com.devking.cricmvp.domain.model.Delivery
 import com.devking.cricmvp.domain.model.InningsState
 import com.devking.cricmvp.domain.model.MatchConfig
 import com.devking.cricmvp.domain.model.MatchState
@@ -24,7 +25,11 @@ data class ScoringUiState(
     val resultText: String? = null,
     val logSize: Int = 0,         // changes on every saved ball/event; used to open each sheet once
     val isBusy: Boolean = false,  // true while a tap is being saved
+    val zoneBall: Delivery? = null, // Pro mode: the ball waiting for "where did it go?"
 ) {
+    /** Id of the ball waiting for its zone, or null when nothing is being asked. */
+    val zoneFor: Long? get() = zoneBall?.id
+
     val phase: Phase? get() = match?.phase
     val innings: InningsState? get() = match?.current
     val canUndo: Boolean get() = logSize > 0 && status != MatchStatus.ABANDONED

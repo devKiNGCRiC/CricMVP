@@ -7,6 +7,9 @@ import com.devking.cricmvp.domain.engine.UndoPlanner
 import com.devking.cricmvp.domain.model.Delivery
 import com.devking.cricmvp.domain.model.EventType
 import com.devking.cricmvp.domain.model.MatchStatus
+import com.devking.cricmvp.domain.model.ScoringMode
+import com.devking.cricmvp.domain.model.ShotZone
+import com.devking.cricmvp.domain.model.WicketDetail
 import com.devking.cricmvp.domain.model.WicketType
 import com.devking.cricmvp.ui.common.StringProvider
 import kotlinx.coroutines.Dispatchers
@@ -150,5 +153,163 @@ class ScoringViewModelTest {
 
         assertEquals(listOf(UndoPlanner.itemsToUndo(book.log())), store.undoCalls)
         assertEquals(2, store.undoCalls.single().size)
+    }
+
+    // ---------------------------------------------------------------- Pro mode: shot zones
+
+    private val pro = TestLogBuilder.threeASide(mode = ScoringMode.PRO)
+
+    private fun lastBall() = store.current!!.log.last() as Delivery
+
+    @Test
+    fun proRunsOffTheBatAskForTheZone() = runTest {
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val vm = viewModel()
+        advanceUntilIdle()
+
+        vm.recordRuns(4, boundary = true)
+        advanceUntilIdle()
+
+        assertEquals(lastBall().id, vm.uiState.value.zoneFor)
+    }
+
+    @Test
+    fun noZoneIsAskedInBasicModeOrForADotOrAWide() = runTest {
+        val basic = TestLogBuilder().openers()
+        store.seed(basic.config, log = basic.log())
+        val basicVm = viewModel()
+        advanceUntilIdle()
+        basicVm.recordRuns(4, boundary = true)
+        advanceUntilIdle()
+        assertNull(basicVm.uiState.value.zoneFor)
+
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.recordRuns(0, boundary = false)
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.zoneFor)
+        vm.recordExtra(wide = true, noBall = false, byes = 1, legByes = 0, runsOffBat = 0)
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.zoneFor)
+    }
+
+    @Test
+    fun aCatchAsksForTheZone() = runTest {
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val vm = viewModel()
+        advanceUntilIdle()
+
+        vm.recordWicket(WicketType.CAUGHT, dismissedId = null, fielderId = 12, runsCompleted = 0, wide = false, noBall = false)
+        advanceUntilIdle()
+
+        assertEquals(lastBall().id, vm.uiState.value.zoneFor)
+    }
+
+    @Test
+    fun pickingAZoneSavesItOnThatBall() = runTest {
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.recordRuns(2, boundary = false)
+        advanceUntilIdle()
+
+        vm.setZone(ShotZone.MID_WICKET)
+        advanceUntilIdle()
+
+        assertEquals(ShotZone.MID_WICKET, lastBall().shotZone)
+        assertNull(vm.uiState.value.zoneFor)
+    }
+
+    @Test
+    fun skippingClearsThePromptAndSurvivesTheAppBeingKilled() = runTest {
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val handle = SavedStateHandle(mapOf("matchId" to 1L))
+        val vm = ScoringViewModel(handle, store, strings)
+        advanceUntilIdle()
+        vm.recordRuns(1, boundary = false)
+        advanceUntilIdle()
+
+        vm.skipZone()
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.zoneFor)
+        assertNull(lastBall().shotZone)
+
+        // A new ViewModel with the same saved state (the system restored the screen): still skipped.
+        val restored = ScoringViewModel(handle, store, strings)
+        advanceUntilIdle()
+        assertNull(restored.uiState.value.zoneFor)
+    }
+
+    @Test
+    fun theWinningShotIsAskedForBeforeTheResultOpens() = runTest {
+        val book = TestLogBuilder(TestLogBuilder.threeASide(overs = 1, mode = ScoringMode.PRO))
+            .openers().dots(6)
+            .secondInnings().openers(striker = 11, nonStriker = 12, bowler = 1)
+        store.seed(book.config, log = book.log())
+        val vm = viewModel()
+        val opened = mutableListOf<Unit>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.showResult.collect { opened += it } }
+        advanceUntilIdle()
+
+        vm.recordRuns(4, boundary = true)
+        advanceUntilIdle()
+        assertEquals(1, store.completeCalls.size) // the result is saved at once...
+        assertEquals(0, opened.size)              // ...but the screen waits for the zone
+        assertEquals(lastBall().id, vm.uiState.value.zoneFor)
+
+        vm.setZone(ShotZone.COVER)
+        advanceUntilIdle()
+        assertEquals(1, opened.size)
+        assertEquals(ShotZone.COVER, lastBall().shotZone)
+    }
+
+    @Test
+    fun bowledKeepsWhichStumpWasHit() = runTest {
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val vm = viewModel()
+        advanceUntilIdle()
+
+        vm.recordWicket(WicketType.BOWLED, null, null, 0, wide = false, noBall = false, detail = WicketDetail.OFF_STUMP)
+        advanceUntilIdle()
+
+        assertEquals(WicketDetail.OFF_STUMP, lastBall().wicketDetail)
+        assertNull(vm.uiState.value.zoneFor) // bowled: nothing to place on the field
+    }
+
+    @Test
+    fun anAnsweredZoneIsNotAskedAgainWhileTheSaveIsOnItsWay() = runTest {
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.recordRuns(4, boundary = true)
+        advanceUntilIdle()
+
+        store.holdZoneWrites = true // the zone isn't in the database yet...
+        vm.setZone(ShotZone.COVER)
+        assertNull(vm.uiState.value.zoneFor) // ...but the question closes at once
+
+        store.seed(pro, log = store.current!!.log) // and Room emitting the old log doesn't reopen it
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.zoneFor)
+    }
+
+    @Test
+    fun undoingAShotDoesNotAskAgainAboutTheBallBefore() = runTest {
+        store.seed(pro, log = TestLogBuilder(pro).openers().log())
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.recordRuns(1, boundary = false)
+        advanceUntilIdle()
+        vm.skipZone()                       // the single: skipped
+        vm.recordRuns(4, boundary = true)
+        advanceUntilIdle()
+        vm.setZone(ShotZone.COVER)          // the four: placed
+        advanceUntilIdle()
+
+        vm.undo()                           // take the four back
+        advanceUntilIdle()
+
+        assertNull(vm.uiState.value.zoneFor) // the single was answered already: no question
     }
 }

@@ -11,6 +11,7 @@ import com.devking.cricmvp.domain.model.InningsEvent
 import com.devking.cricmvp.domain.model.MatchConfig
 import com.devking.cricmvp.domain.model.MatchStatus
 import com.devking.cricmvp.domain.model.ScoringMode
+import com.devking.cricmvp.domain.model.ShotZone
 import com.devking.cricmvp.domain.model.Team
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -123,5 +124,20 @@ class MatchDaoTest {
 
         assertEquals(0, db.matchDao().countBalls(id))
         assertNull(repository.inProgressMatchId())
+    }
+
+    @Test
+    fun setShotZoneUpdatesOnlyThatBall() = runTest {
+        val id = newMatch()
+        val p = repository.observeMatch(id).first().players
+        repository.addDelivery(id, Delivery(1, 0, p[0].id, p[1].id, p[3].id, runsOffBat = 4, isBoundary = true))
+        repository.addDelivery(id, Delivery(1, 0, p[0].id, p[1].id, p[3].id, runsOffBat = 1))
+        val (four, single) = repository.observeMatch(id).first().log.map { it as Delivery }
+
+        repository.setShotZone(id, four.id, ShotZone.COVER)
+
+        val log = repository.observeMatch(id).first().log.map { it as Delivery }
+        assertEquals(ShotZone.COVER, log.first { it.id == four.id }.shotZone)
+        assertNull(log.first { it.id == single.id }.shotZone)
     }
 }

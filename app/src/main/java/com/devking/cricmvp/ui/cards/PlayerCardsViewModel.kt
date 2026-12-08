@@ -12,8 +12,10 @@ import com.devking.cricmvp.data.MatchSnapshot
 import com.devking.cricmvp.data.MatchStore
 import com.devking.cricmvp.domain.engine.ScoringEngine
 import com.devking.cricmvp.domain.model.MatchStatus
+import com.devking.cricmvp.domain.model.ScoringMode
 import com.devking.cricmvp.domain.potm.PotmCalculator
 import com.devking.cricmvp.ui.common.StringProvider
+import com.devking.cricmvp.ui.common.shotsByBatter
 import com.devking.cricmvp.ui.common.toText
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -60,7 +62,10 @@ class PlayerCardsViewModel(
             loading = false,
             teamA = snap.config.teamAName,
             teamB = snap.config.teamBName,
-            cards = buildCards(state, snap.players, points, potmId, snap.config, result, strings),
+            cards = buildCards(
+                state, snap.players, points, potmId, snap.config, result, strings,
+                shots = if (snap.config.scoringMode == ScoringMode.PRO) snap.log.shotsByBatter() else emptyMap(),
+            ),
         )
     }
 

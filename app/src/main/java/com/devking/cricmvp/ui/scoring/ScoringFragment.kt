@@ -57,6 +57,9 @@ class ScoringFragment : Fragment() {
 
     /** "phase:logSize" of the last sheet opened automatically, so each prompt opens only once. */
     private var lastAutoSheet: String? = null
+
+    /** Id of the ball the zone sheet was last opened for, so it opens once per ball. */
+    private var lastZoneSheet: Long = 0L
     private var lastStatus: MatchStatus? = null
 
     private val backCallback = object : OnBackPressedCallback(false) {
@@ -73,6 +76,7 @@ class ScoringFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         lastAutoSheet = savedInstanceState?.getString(KEY_AUTO_SHEET)
+        lastZoneSheet = savedInstanceState?.getLong(KEY_ZONE_SHEET) ?: 0L
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backCallback)
         requireActivity().addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
         wirePad()
@@ -95,6 +99,7 @@ class ScoringFragment : Fragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(KEY_AUTO_SHEET, lastAutoSheet)
+        outState.putLong(KEY_ZONE_SHEET, lastZoneSheet)
     }
 
     /** Result screen on top of this one: Back returns here, where Undo can still reopen the match. */
@@ -336,6 +341,19 @@ class ScoringFragment : Fragment() {
             }
         }
 
+        // Pro mode: "where did it go?" comes first, even on the winning shot. The next batter or
+        // bowler sheet waits until it is answered or skipped (lastAutoSheet is not updated here).
+        // Once per ball: show() commits asynchronously, so two quick renders would both see "no
+        // sheet yet" and stack two sheets; the second would swallow the next tap on the pad.
+        val zoneFor = state.zoneFor
+        if (zoneFor != null) {
+            if (zoneFor != lastZoneSheet && !childFragmentManager.isStateSaved) {
+                show(ZonePickerSheet(), ZonePickerSheet.TAG)
+                lastZoneSheet = zoneFor
+            }
+            return
+        }
+
         if (state.isBusy || state.status != MatchStatus.IN_PROGRESS) return
         val key = "$phase:${state.logSize}"
         if (key == lastAutoSheet) return
@@ -350,6 +368,7 @@ class ScoringFragment : Fragment() {
 
     private companion object {
         const val KEY_AUTO_SHEET = "autoSheet"
+        const val KEY_ZONE_SHEET = "zoneSheet"
         const val TAG_OPENERS = "openers"
         const val TAG_BATTER = "batter"
         const val TAG_BOWLER = "bowler"

@@ -7,6 +7,7 @@ import com.devking.cricmvp.domain.model.LogItem
 import com.devking.cricmvp.domain.model.MatchConfig
 import com.devking.cricmvp.domain.model.MatchStatus
 import com.devking.cricmvp.domain.model.Player
+import com.devking.cricmvp.domain.model.ShotZone
 import com.devking.cricmvp.domain.model.Team
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,11 +32,15 @@ class FakeMatchStore : MatchStore {
     private val snapshot = MutableStateFlow<MatchSnapshot?>(null)
     private var nextId = 1L
 
+    /** Like Room's AUTOINCREMENT: log ids only grow, and an undone id is never given out again. */
+    private var nextItemId = 1L
+
     /** Seed a match directly (for scoring tests). Player ids: team A 1..n, team B 11..(10+n). */
     fun seed(config: MatchConfig, matchId: Long = 1, log: List<LogItem> = emptyList()) {
         val players = (1..config.playersPerTeam).map { Player(it.toLong(), Team.A, "A$it") } +
             (1..config.playersPerTeam).map { Player(10L + it, Team.B, "B$it") }
         snapshot.value = MatchSnapshot(matchId, config, MatchStatus.IN_PROGRESS, players, log, null, null)
+        nextItemId = maxOf(nextItemId, (log.maxOfOrNull { if (it is Delivery) it.id else (it as InningsEvent).id } ?: 0L) + 1, log.size + 1L)
     }
 
     val current: MatchSnapshot? get() = snapshot.value
@@ -66,8 +71,8 @@ class FakeMatchStore : MatchStore {
         val s = snapshot.value ?: return
         val next = (s.log.filter { it.innings == item.innings }.maxOfOrNull { it.sequence } ?: 0) + 1
         val withSequence = when (item) {
-            is Delivery -> item.copy(sequence = next, id = (s.log.size + 1).toLong())
-            is InningsEvent -> item.copy(sequence = next, id = (s.log.size + 1).toLong())
+            is Delivery -> item.copy(sequence = next, id = nextItemId++)
+            is InningsEvent -> item.copy(sequence = next, id = nextItemId++)
         }
         snapshot.value = s.copy(log = s.log + withSequence)
     }
@@ -76,6 +81,15 @@ class FakeMatchStore : MatchStore {
         undoCalls += items
         val s = snapshot.value ?: return
         snapshot.value = s.copy(log = s.log - items.toSet(), status = MatchStatus.IN_PROGRESS, resultText = null, potmPlayerId = null)
+    }
+
+    /** True = setShotZone calls are recorded but not applied yet (a slow database write). */
+    var holdZoneWrites = false
+
+    override suspend fun setShotZone(matchId: Long, ballId: Long, zone: ShotZone) {
+        if (holdZoneWrites) return
+        val s = snapshot.value ?: return
+        snapshot.value = s.copy(log = s.log.map { if (it is Delivery && it.id == ballId) it.copy(shotZone = zone) else it })
     }
 
     override suspend fun updateScoreTexts(matchId: Long, teamA: String?, teamB: String?) = Unit

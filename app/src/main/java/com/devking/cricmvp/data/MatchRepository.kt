@@ -12,6 +12,7 @@ import com.devking.cricmvp.domain.model.LogItem
 import com.devking.cricmvp.domain.model.MatchConfig
 import com.devking.cricmvp.domain.model.MatchStatus
 import com.devking.cricmvp.domain.model.Player
+import com.devking.cricmvp.domain.model.ShotZone
 import com.devking.cricmvp.domain.model.Team
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -41,6 +42,7 @@ interface MatchStore {
     suspend fun addDelivery(matchId: Long, delivery: Delivery)
     suspend fun addEvent(matchId: Long, event: InningsEvent)
     suspend fun undo(matchId: Long, items: List<LogItem>)
+    suspend fun setShotZone(matchId: Long, ballId: Long, zone: ShotZone)
     suspend fun updateScoreTexts(matchId: Long, teamA: String?, teamB: String?)
     suspend fun complete(matchId: Long, resultText: String, potmPlayerId: Long?)
     suspend fun abandon(matchId: Long)
@@ -139,6 +141,9 @@ class MatchRepository(
 
     override suspend fun complete(matchId: Long, resultText: String, potmPlayerId: Long?) =
         dao.complete(matchId, resultText, potmPlayerId)
+
+    override suspend fun setShotZone(matchId: Long, ballId: Long, zone: ShotZone) =
+        dao.setShotZone(matchId, ballId, zone)
 
     override suspend fun abandon(matchId: Long) = dao.abandon(matchId)
 

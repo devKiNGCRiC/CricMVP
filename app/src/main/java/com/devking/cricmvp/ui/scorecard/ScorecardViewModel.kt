@@ -15,7 +15,10 @@ import com.devking.cricmvp.domain.engine.ScoringEngine
 import com.devking.cricmvp.domain.engine.formatOvers
 import com.devking.cricmvp.domain.engine.runRate
 import com.devking.cricmvp.domain.model.InningsState
+import com.devking.cricmvp.domain.model.ScoringMode
+import com.devking.cricmvp.ui.common.Shot
 import com.devking.cricmvp.ui.common.StringProvider
+import com.devking.cricmvp.ui.common.shotsByBatter
 import com.devking.cricmvp.ui.common.toText
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,6 +35,7 @@ data class BattingRow(
     val sixes: Int,
     val strikeRate: String,  // "142.9", or "–" before facing a ball
     val notOut: Boolean,
+    val shots: List<Shot> = emptyList(), // Pro mode: where each shot went, for the wagon wheel
 )
 
 data class BowlingRow(
@@ -60,6 +64,7 @@ data class ScorecardUiState(
     val teamB: String = "",
     val result: String = "",
     val innings: List<InningsCard> = emptyList(),
+    val isPro: Boolean = false, // Pro matches show a wagon wheel for each batter
 )
 
 /**
@@ -95,11 +100,13 @@ class ScorecardViewModel(
         val names = snap.players.associate { it.id to it.name }
         // A lambda stored in a val: `name(id)` looks up a player's name, or "" if unknown.
         val name: (Long?) -> String = { id -> names[id].orEmpty() }
+        val shots = snap.log.shotsByBatter()
         return ScorecardUiState(
             loading = false,
             teamA = snap.config.teamAName,
             teamB = snap.config.teamBName,
             result = snap.resultText ?: state.result.toText(strings, snap.config, snap.status),
+            isPro = snap.config.scoringMode == ScoringMode.PRO,
             innings = state.innings.map { innings ->
                 val batted = innings.batting.map { it.playerId }.toSet()
                 card(
@@ -109,12 +116,19 @@ class ScorecardViewModel(
                         .filter { it.team == innings.battingTeam && it.id !in batted }
                         .map { it.name },
                     name = name,
+                    shots = shots,
                 )
             },
         )
     }
 
-    private fun card(innings: InningsState, teamName: String, yetToBat: List<String>, name: (Long?) -> String) =
+    private fun card(
+        innings: InningsState,
+        teamName: String,
+        yetToBat: List<String>,
+        name: (Long?) -> String,
+        shots: Map<Long, List<Shot>>,
+    ) =
         InningsCard(
             teamName = teamName,
             total = strings.get(R.string.scorecard_total, innings.runs, innings.wickets, formatOvers(innings.legalBalls)),
@@ -134,6 +148,7 @@ class ScorecardViewModel(
                     strikeRate = if (line.balls == 0) strings.get(R.string.scorecard_no_stat)
                     else decimal(line.runs * 100.0 / line.balls, places = 1),
                     notOut = !line.isOut,
+                    shots = shots[line.playerId].orEmpty(),
                 )
             },
             yetToBat = yetToBat,

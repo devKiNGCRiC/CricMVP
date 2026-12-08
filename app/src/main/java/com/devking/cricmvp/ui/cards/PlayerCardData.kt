@@ -9,6 +9,7 @@ import com.devking.cricmvp.domain.model.Player
 import com.devking.cricmvp.domain.model.Team
 import com.devking.cricmvp.domain.potm.PlayerPoints
 import com.devking.cricmvp.domain.potm.PotmCalculator
+import com.devking.cricmvp.ui.common.Shot
 import com.devking.cricmvp.ui.common.StringProvider
 import com.devking.cricmvp.ui.result.breakdownRows
 import com.devking.cricmvp.ui.result.formatPoints
@@ -36,6 +37,7 @@ data class PlayerCardData(
     val points: String,            // "39"
     val matchLine: String,         // "Tigers v Warriors"
     val result: String,            // "Tigers won by 10 runs"
+    val shots: List<Shot> = emptyList(), // Pro mode: a mini wagon wheel; empty = no wheel
 )
 
 /**
@@ -56,6 +58,7 @@ fun buildCards(
     config: MatchConfig,
     resultText: String,
     strings: StringProvider,
+    shots: Map<Long, List<Shot>> = emptyMap(), // Pro mode only: log.shotsByBatter()
 ): List<PlayerCardData> {
     // KOTLIN NOTE - `associateBy { key }` builds a Map<key, item>; `groupBy { key }` builds a
     // Map<key, List<item>>. Java: Collectors.toMap(...) / Collectors.groupingBy(...) on a stream.
@@ -114,12 +117,16 @@ fun buildCards(
             caption = if (leadsWithBowling) strings.get(R.string.card_caption_bowling, formatOvers(bowled))
             else strings.get(R.string.card_caption_batting),
             stats = stats,
-            breakdown = if (id == potmId) p.breakdownRows().map { CardStat(strings.get(it.label), it.value) } else emptyList(),
+            breakdown = if (id == potmId) p.breakdownRows(limit = BREAKDOWN_ON_CARD).map { CardStat(strings.get(it.label), it.value) } else emptyList(),
             points = formatPoints(p.total),
             matchLine = matchLine,
             result = resultText,
+            shots = shots[id].orEmpty(),
         )
     }
 }
 
 private fun decimal(value: Double, places: Int) = String.format(Locale.ROOT, "%.${places}f", value)
+
+/** The share card has room for one row of 3 point parts; the result screen shows them all. */
+private const val BREAKDOWN_ON_CARD = 3

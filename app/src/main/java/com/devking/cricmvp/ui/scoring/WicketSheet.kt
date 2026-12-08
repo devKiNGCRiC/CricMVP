@@ -3,6 +3,8 @@ package com.devking.cricmvp.ui.scoring
 import androidx.annotation.StringRes
 import com.devking.cricmvp.R
 import com.devking.cricmvp.domain.engine.WicketRules
+import com.devking.cricmvp.domain.model.ScoringMode
+import com.devking.cricmvp.domain.model.WicketDetail
 import com.devking.cricmvp.domain.model.WicketType
 
 /**
@@ -54,7 +56,13 @@ class WicketSheet : PickerSheet() {
             val fielders = state.team(innings.battingTeam.other())
             section(FIELDER, R.string.sheet_fielder, fielders.map { it.id to it.name })
         }
+        // Pro mode: which stump was hit (bowled) or would have been (LBW). Optional, not needed to confirm.
+        if (config.scoringMode == ScoringMode.PRO && hasStump(type)) {
+            section(STUMP, R.string.sheet_which_stump, WicketDetail.entries.map { it.ordinal.toLong() to getString(stumpLabel(it)) })
+        }
     }
+
+    private fun hasStump(type: WicketType?) = type == WicketType.BOWLED || type == WicketType.LBW
 
     private fun chosenType(): WicketType? = when (val id = picks[TYPE]) {
         null -> null
@@ -74,7 +82,15 @@ class WicketSheet : PickerSheet() {
             runsCompleted = if (type == WicketType.RUN_OUT) (picks[RUNS] ?: 0).toInt() else 0,
             wide = picks[BALL] == WIDE,
             noBall = picks[BALL] == NO_BALL,
+            detail = picks[STUMP]?.let { WicketDetail.entries[it.toInt()] }.takeIf { hasStump(type) },
         )
+    }
+
+    @StringRes
+    private fun stumpLabel(detail: WicketDetail): Int = when (detail) {
+        WicketDetail.OFF_STUMP -> R.string.stump_off
+        WicketDetail.MIDDLE_STUMP -> R.string.stump_middle
+        WicketDetail.LEG_STUMP -> R.string.stump_leg
     }
 
     @StringRes
@@ -93,6 +109,7 @@ class WicketSheet : PickerSheet() {
         const val WHO = "who"
         const val RUNS = "runs"
         const val FIELDER = "fielder"
+        const val STUMP = "stump"
         const val LEGAL = 0L
         const val WIDE = 1L
         const val NO_BALL = 2L

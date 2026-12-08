@@ -8,7 +8,9 @@ import com.devking.cricmvp.domain.model.MatchConfig
 import com.devking.cricmvp.domain.model.MatchState
 import com.devking.cricmvp.domain.model.Player
 import com.devking.cricmvp.domain.model.ScoringMode
+import com.devking.cricmvp.domain.model.ShotZone
 import com.devking.cricmvp.domain.model.Team
+import com.devking.cricmvp.domain.model.WicketDetail
 import com.devking.cricmvp.domain.model.WicketType
 
 /**
@@ -63,6 +65,8 @@ class TestLogBuilder(
         wicketType: WicketType? = null,
         dismissedPlayerId: Long? = null,
         fielderId: Long? = null,
+        shotZone: ShotZone? = null,
+        wicketDetail: WicketDetail? = null,
     ) = apply {
         val now = state().current!!
         sequence++
@@ -81,6 +85,8 @@ class TestLogBuilder(
             wicketType = wicketType,
             dismissedPlayerId = dismissedPlayerId,
             fielderId = fielderId,
+            shotZone = shotZone,
+            wicketDetail = wicketDetail,
         )
     }
 
@@ -106,13 +112,14 @@ class TestLogBuilder(
             overs: Int = 2,
             players: Int = 3,
             lastManStands: Boolean = false,
+            mode: ScoringMode = ScoringMode.BASIC,
         ) = MatchConfig(
             teamAName = "Tigers",
             teamBName = "Warriors",
             battingFirst = Team.A,
             oversPerInnings = overs,
             playersPerTeam = players,
-            scoringMode = ScoringMode.BASIC,
+            scoringMode = mode,
             lastManStands = lastManStands,
             noLbw = false,
             oneTipOneHand = false,

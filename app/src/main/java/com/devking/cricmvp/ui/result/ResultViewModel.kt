@@ -137,16 +137,21 @@ class ResultViewModel(
  * The points breakdown, skipping parts that round to zero (a bowler doesn't need "Runs 0").
  * Shared by the result screen and the gold Player of the Match card, so they always agree.
  */
-fun PlayerPoints.breakdownRows(): List<PointsRow> = listOf(
-    R.string.points_runs to runs,
-    R.string.points_boundaries to boundaryBonus,
-    R.string.points_tempo to tempo,
-    R.string.points_wickets to wickets,
-    R.string.points_economy to economy,
-    R.string.points_fielding to fielding,
-).filter { (_, value) -> formatPoints(value) != "0" }
+fun PlayerPoints.breakdownRows(limit: Int = Int.MAX_VALUE): List<PointsRow> {
+    val parts = listOf(
+        R.string.points_runs to runs,
+        R.string.points_boundaries to boundaryBonus,
+        R.string.points_tempo to tempo,
+        R.string.points_wickets to wickets,
+        R.string.points_economy to economy,
+        R.string.points_fielding to fielding,
+    ).filter { (_, value) -> formatPoints(value) != "0" }
+    // With a limit (the share card has room for 3): keep the parts that moved the total most,
+    // by size, so a big minus counts too; then show them in the usual order.
+    val kept = parts.sortedByDescending { (_, value) -> abs(value) }.take(limit).toSet()
     // KOTLIN NOTE - `{ (label, value) -> }` destructures each Pair right in the lambda's parameter list.
-    .map { (label, value) -> PointsRow(label, formatPoints(value, signed = true)) }
+    return parts.filter { it in kept }.map { (label, value) -> PointsRow(label, formatPoints(value, signed = true)) }
+}
 
 /**
  * Points as people read them: one decimal at most, none when whole ("39", "4.5"), a real minus

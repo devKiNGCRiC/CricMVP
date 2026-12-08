@@ -8,6 +8,7 @@ import com.devking.cricmvp.data.db.entities.BallEntity
 import com.devking.cricmvp.data.db.entities.InningsEventEntity
 import com.devking.cricmvp.data.db.entities.MatchEntity
 import com.devking.cricmvp.data.db.entities.PlayerEntity
+import com.devking.cricmvp.domain.model.ShotZone
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -104,6 +105,10 @@ abstract class MatchDao {
         val next = maxSequence(event.matchId, event.innings) + 1
         return insertEvent(event.copy(sequence = next))
     }
+
+    /** Pro mode: where the shot went, filled in just after the ball was saved. */
+    @Query("UPDATE balls SET shotZone = :zone WHERE id = :ballId AND matchId = :matchId")
+    abstract suspend fun setShotZone(matchId: Long, ballId: Long, zone: ShotZone)
 
     @Query("DELETE FROM balls WHERE id IN (:ids)")
     abstract suspend fun deleteBalls(ids: List<Long>)

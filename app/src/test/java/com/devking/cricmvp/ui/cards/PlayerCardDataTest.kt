@@ -15,6 +15,9 @@ import com.devking.cricmvp.domain.model.Team
 import com.devking.cricmvp.domain.model.WicketType
 import com.devking.cricmvp.domain.potm.PotmCalculator
 import com.devking.cricmvp.ui.common.StringProvider
+import com.devking.cricmvp.domain.model.ShotZone
+import com.devking.cricmvp.domain.potm.PlayerPoints
+import com.devking.cricmvp.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -105,5 +108,35 @@ class PlayerCardDataTest {
         assertEquals("Tigers won by 10 runs", c.result)
         assertEquals("Tigers", c.teamName)
         assertEquals(Team.A, c.team)
+    }
+
+    @Test
+    fun proCardsCarryTheBattersShotsOthersHaveNone() {
+        val shots = mapOf(1L to listOf(ShotZone.COVER to 4, ShotZone.SQUARE_LEG to 1))
+        val cards = buildCards(
+            state, players, PotmCalculator.calculate(state, emptyList()), 1, config, "Tigers won by 10 runs", strings,
+            shots = shots,
+        )
+
+        assertEquals(listOf(ShotZone.COVER to 4, ShotZone.SQUARE_LEG to 1), cards.single { it.playerId == 1L }.shots)
+        assertTrue(cards.filter { it.playerId != 1L }.all { it.shots.isEmpty() })
+    }
+
+    @Test
+    fun potmCardShowsOnlyTheThreeBiggestPartsSoItFits() {
+        // Five non-zero parts: a second row would push the result off the card.
+        val busy = PlayerPoints(
+            playerId = 1, team = Team.A, runs = 30.0, boundaryBonus = 6.0, tempo = 2.0,
+            wickets = 20.0, economy = -9.0, fielding = 0.0, dismissals = 1,
+        )
+        val others = PotmCalculator.calculate(state, emptyList()).filter { it.playerId != 1L }
+        val potm = buildCards(state, players, listOf(busy) + others, 1, config, "Tigers won by 10 runs", strings)
+            .single { it.playerId == 1L }
+
+        // The three largest (by size, so a big minus counts), still in the usual order.
+        assertEquals(
+            listOf("${R.string.points_runs}:", "${R.string.points_wickets}:", "${R.string.points_economy}:"),
+            potm.breakdown.map { it.label },
+        )
     }
 }

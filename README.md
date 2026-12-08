@@ -24,6 +24,10 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 |---|---|
 | <img src="docs/screenshots/player-cards.png" width="260" alt="Player cards screen: swipe through a card for every player, with a Share button"> | <img src="docs/screenshots/player-card.png" width="260" alt="Gold Player of the Match card with the score, name, points breakdown and result"> |
 
+| Pro mode: tap where the shot went | Wagon wheels on the scorecard | Pro card with a mini wagon wheel |
+|---|---|---|
+| <img src="docs/screenshots/zone-picker.png" width="260" alt="Shot zone sheet: a cricket field split into eight zones, tap where the ball went"> | <img src="docs/screenshots/scorecard-wagon-wheels.png" width="260" alt="Scorecard with a wagon wheel for each batter: yellow fours, saffron sixes, red catches"> | <img src="docs/screenshots/player-card-pro.png" width="260" alt="Player of the Match card with a mini wagon wheel beside the name"> |
+
 More screens will be added as they are built.
 
 ## Progress
@@ -40,8 +44,8 @@ More screens will be added as they are built.
 | History and scorecard screens (resume banner, delete, tab per innings) | ✅ Done, 14 unit tests |
 | Player of the Match and the result screen | ✅ Done, 14 unit tests |
 | Shareable player cards (1080 × 1350 image, shared through the system share sheet) | ✅ Done, 7 unit tests |
-| Pro mode (wagon wheel) | ⏳ Next |
-| Release (icon, signing, privacy policy, CI) | Planned |
+| Pro mode: shot zones, wagon wheels, which stump was hit | ✅ Done, 23 unit tests + 1 instrumented test |
+| Release (icon, signing, privacy policy, CI) | ⏳ Next |
 
 ## Features
 
@@ -53,7 +57,7 @@ More screens will be added as they are built.
 - [x] Match history and a full scorecard (batting with dismissals like "c Ravi b Amit", bowling, extras, fall of wickets)
 - [x] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate, with every point shown on the result screen
 - [x] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match. Each card is drawn offscreen at a fixed 1080 × 1350, the 4:5 shape WhatsApp status and Instagram show in full, and shared as a PNG to any app
-- [ ] **Pro scoring mode**: tap where each shot went, and see a wagon wheel on the scorecard and cards
+- [x] **Pro scoring mode**: after each scoring shot or catch, tap where the ball went on a field split into eight zones (or skip). Every batter gets a wagon wheel on the scorecard, and the shareable cards carry a mini one. Bowled and LBW can record which stump was hit. The zone picker works with TalkBack
 - [x] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch
 
 ## Tech stack
@@ -117,13 +121,13 @@ For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the pl
    ```
 3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
 
-Run the unit tests (103 so far, on the plain JVM, no emulator needed):
+Run the unit tests (126 so far, on the plain JVM, no emulator needed):
 
 ```bash
 ./gradlew test
 ```
 
-Run the database tests (4, on a running emulator or a connected phone):
+Run the database tests (5, on a running emulator or a connected phone):
 
 ```bash
 ./gradlew connectedDebugAndroidTest

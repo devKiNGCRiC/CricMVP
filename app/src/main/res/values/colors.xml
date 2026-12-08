@@ -42,4 +42,9 @@
     <color name="night_ink_soft">#FFB7BED8</color>
     <color name="error_light">#FFC62828</color>
     <color name="error_dark">#FFFF8A80</color>
+
+    <!-- Pro mode field drawing (zone picker, wagon wheel). Same in light and dark: it is a picture. -->
+    <color name="field_grass">#FF0E5C14</color>     <!-- outfield, deep enough for yellow and white rays -->
+    <color name="field_grass_inner">#FF13701A</color> <!-- inside the 30-yard circle, a shade lighter -->
+    <color name="field_pitch">#FFD8C08A</color>     <!-- the clay strip -->
 </resources>

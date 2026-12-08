@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One batter's wagon wheel on the scorecard: the field, their name and "runs (balls)". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="16dp"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <com.devking.cricmvp.ui.common.WagonWheelView
+        android:id="@+id/wheel"
+        android:layout_width="@dimen/wagon_wheel_small"
+        android:layout_height="@dimen/wagon_wheel_small" />
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="@dimen/wagon_wheel_small"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:maxLines="1"
+        android:textAppearance="?attr/textAppearanceTitleSmall"
+        tools:text="Rohit" />
+
+    <TextView
+        android:id="@+id/figures"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        tools:text="32 (20)" />
+</LinearLayout>

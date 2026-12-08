@@ -17,4 +17,10 @@
     <dimen name="card_padding_h">28dp</dimen>
     <dimen name="card_headline_max">100sp</dimen>
     <dimen name="card_headline_max_potm">80sp</dimen>
+
+    <!-- Pro mode: the zone picker field (fits a 360 dp phone with the sheet's side padding) -->
+    <dimen name="zone_picker_size">300dp</dimen>
+    <dimen name="zone_picker_size_land">230dp</dimen> <!-- fits a phone held sideways -->
+    <dimen name="wagon_wheel_small">112dp</dimen>
+    <dimen name="card_wheel">76dp</dimen>
 </resources>

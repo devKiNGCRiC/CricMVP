@@ -4,6 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import com.devking.cricmvp.R
 import com.devking.cricmvp.data.FakeMatchStore
 import com.devking.cricmvp.domain.engine.TestLogBuilder
+import com.devking.cricmvp.domain.model.ScoringMode
+import com.devking.cricmvp.domain.model.ShotZone
 import com.devking.cricmvp.domain.model.WicketType
 import com.devking.cricmvp.ui.common.StringProvider
 import kotlinx.coroutines.Dispatchers
@@ -15,6 +17,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -101,5 +104,32 @@ class ScorecardViewModelTest {
 
         assertEquals(1, handle.get<Int>("tab"))
         assertEquals(1, ScorecardViewModel(handle, store, strings).selectedTab)
+    }
+
+    @Test
+    fun proMatchGivesEachBatterTheirShots() = runTest {
+        val pro = TestLogBuilder.threeASide(mode = ScoringMode.PRO)
+        val book = TestLogBuilder(pro).openers()
+            .ball(runsOffBat = 4, isBoundary = true, shotZone = ShotZone.COVER)
+            .ball(runsOffBat = 2) // zone skipped
+            .ball(wicketType = WicketType.CAUGHT, dismissedPlayerId = 1, fielderId = 12, shotZone = ShotZone.MID_ON)
+        store.seed(pro, log = book.log())
+        val vm = viewModel()
+        advanceUntilIdle()
+
+        val state = vm.uiState.value
+        val rohit = state.innings.single().batting.first()
+        assertTrue(state.isPro)
+        assertEquals(listOf(ShotZone.COVER to 4, ShotZone.MID_ON to 0), rohit.shots)
+        assertTrue(state.innings.single().batting[1].shots.isEmpty()) // A2 never faced
+    }
+
+    @Test
+    fun basicMatchHasNoWagonWheels() = runTest {
+        seedFirstInnings()
+        val vm = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(false, vm.uiState.value.isPro)
     }
 }

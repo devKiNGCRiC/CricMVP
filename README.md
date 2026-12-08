@@ -1,10 +1,14 @@
 # CricMVP
 
+[![Android CI](https://github.com/devKiNGCRiC/CricMVP/actions/workflows/android.yml/badge.svg)](https://github.com/devKiNGCRiC/CricMVP/actions/workflows/android.yml)
+
 A ball-by-ball cricket scorer for local and gully matches. It names a fair Player of the Match and makes a shareable action card for every player.
 
 CricMVP works fully offline on one phone. Every ball is saved the moment you tap it, so a match is never lost, even if the app is closed in the middle of an over.
 
-> **Status:** in active development. The checklist below shows what is built so far.
+No account, no ads, no internet permission: your matches stay on your phone ([privacy policy](docs/privacy-policy.md)).
+
+> **Status:** feature complete and release-ready (signed App Bundle, R8, CI). Google Play listing coming soon.
 
 ## Screenshots
 
@@ -28,7 +32,9 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 |---|---|---|
 | <img src="docs/screenshots/zone-picker.png" width="260" alt="Shot zone sheet: a cricket field split into eight zones, tap where the ball went"> | <img src="docs/screenshots/scorecard-wagon-wheels.png" width="260" alt="Scorecard with a wagon wheel for each batter: yellow fours, saffron sixes, red catches"> | <img src="docs/screenshots/player-card-pro.png" width="260" alt="Player of the Match card with a mini wagon wheel beside the name"> |
 
-More screens will be added as they are built.
+| About |
+|---|
+| <img src="docs/screenshots/about.png" width="260" alt="About screen with the app icon, version, privacy policy, source code and licence links"> |
 
 ## Progress
 
@@ -45,7 +51,8 @@ More screens will be added as they are built.
 | Player of the Match and the result screen | ✅ Done, 14 unit tests |
 | Shareable player cards (1080 × 1350 image, shared through the system share sheet) | ✅ Done, 7 unit tests |
 | Pro mode: shot zones, wagon wheels, which stump was hit | ✅ Done, 23 unit tests + 1 instrumented test |
-| Release (icon, signing, privacy policy, CI) | ⏳ Next |
+| Release: adaptive + themed icon, About screen, release signing, R8, privacy policy, GitHub Actions CI | ✅ Done |
+| Final end-to-end verification | ⏳ Next |
 
 ## Features
 
@@ -71,6 +78,8 @@ More screens will be added as they are built.
 | Storage | Room (SQLite) with KSP and exported schemas for safe migrations |
 | Async | Kotlin Coroutines and Flow |
 | Testing | JUnit 4, kotlinx-coroutines-test, Room in-memory tests |
+| Release | R8 code + resource shrinking, signed Android App Bundle |
+| CI | GitHub Actions: unit tests, debug build and Android Lint on every push and pull request |
 | Min / target SDK | 24 / 37 |
 
 ## Architecture
@@ -102,7 +111,18 @@ The match's par rate is: **runs per ball = total runs ÷ total legal balls**.
 | Bowling economy | 1 × (balls bowled × par rate − runs conceded), when at least 6 balls were bowled |
 | Fielding | +8 per catch, run out or stumping |
 
-For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the player from the winning team wins; if that still doesn't split them, the one with more wickets, catches, run outs and stumpings. The code is [`PotmCalculator.kt`](app/src/main/java/com/devking/cricmvp/domain/potm/PotmCalculator.kt).
+**Worked example.** A 6-over match: 100 runs in 72 legal balls across both innings, so par = 100 ÷ 72 ≈ 1.39 runs a ball.
+
+| | Batter: 30 off 18 (3 fours, 1 six) | Bowler: 2 overs, 2 for 12 |
+|---|---|---|
+| Runs | +30 | |
+| Boundaries | 3 × 1 + 1 × 2 = +5 | |
+| Batting tempo | 0.5 × (30 − 18 × 1.39) = +2.5 | |
+| Wickets | | 2 × 20 = +40 |
+| Bowling economy | | 12 × 1.39 − 12 = +4.7 |
+| **Total** | **37.5** | **44.7** |
+
+The bowler is Player of the Match: two wickets for 12 in a high-scoring game did more to decide it than a quick 30. A six on its own is worth 6 + 2 = 8 points. If there's a tie on points, the player from the winning team wins; if that still doesn't split them, the one with more wickets, catches, run outs and stumpings. The code is [`PotmCalculator.kt`](app/src/main/java/com/devking/cricmvp/domain/potm/PotmCalculator.kt).
 
 ## Design
 
@@ -132,6 +152,16 @@ Run the database tests (5, on a running emulator or a connected phone):
 ```bash
 ./gradlew connectedDebugAndroidTest
 ```
+
+Build a signed release (App Bundle for Google Play):
+
+1. Create an upload keystore in Android Studio (**Build → Generate Signed App Bundle / APK → Create new**).
+2. Copy `keystore.properties.example` to `keystore.properties` and fill in its path and passwords. This file and the keystore are git-ignored.
+3. Run:
+   ```bash
+   ./gradlew bundleRelease
+   ```
+   The bundle is written to `app/build/outputs/bundle/release/`. Without `keystore.properties` the same command still works and makes an unsigned bundle (this is what CI and other clones do).
 
 ## Licence
 

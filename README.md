@@ -1,0 +1,101 @@
+# CricMVP
+
+A ball-by-ball cricket scorer for local and gully matches. It names a fair Player of the Match and makes a shareable action card for every player.
+
+CricMVP works fully offline on one phone. Every ball is saved the moment you tap it, so a match is never lost, even if the app is closed in the middle of an over.
+
+> **Status:** in active development. The checklist below shows what is built so far.
+
+## Screenshots
+
+| Home (light) | Home (dark) |
+|---|---|
+| <img src="docs/screenshots/home-light.png" width="260" alt="Home screen in light mode"> | <img src="docs/screenshots/home-dark.png" width="260" alt="Home screen in dark mode"> |
+
+More screens will be added as they are built.
+
+## Features
+
+- [x] Material 3 design system based on the Indian tricolour, with light and dark mode
+- [ ] Match setup: team names, overs, players, who bats first
+- [ ] Ball-by-ball scoring: runs, wides, no-balls, byes, leg-byes, all wicket types, strike rotation, overs, target, result
+- [ ] Unlimited undo, including a wicket together with the batter who came in after it
+- [ ] Crash-safe: a match in progress resumes exactly where it stopped
+- [ ] Match history and a full scorecard (batting, bowling, extras, fall of wickets)
+- [ ] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate
+- [ ] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match
+- [ ] **Pro scoring mode**: tap where each shot went, and see a wagon wheel on the scorecard and cards
+- [ ] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Language | Kotlin |
+| UI | XML layouts, ViewBinding, Material Components (Material 3) |
+| Architecture | MVVM: Fragment → ViewModel (StateFlow) → Repository → Room |
+| Navigation | Single Activity, Jetpack Navigation with Safe Args |
+| Storage | Room (SQLite) with KSP and exported schemas for safe migrations |
+| Async | Kotlin Coroutines and Flow |
+| Testing | JUnit 4, kotlinx-coroutines-test, Room in-memory tests |
+| Min / target SDK | 24 / 37 |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI["UI layer<br/>Fragments + XML (ViewBinding)"] -->|user actions| VM["ViewModel<br/>exposes StateFlow&lt;UiState&gt;"]
+    VM -->|observes state| UI
+    VM -->|suspend calls / Flow| REPO["MatchRepository"]
+    VM -->|replay log| ENGINE["ScoringEngine + PotmCalculator<br/>(pure Kotlin, unit-tested)"]
+    REPO --> DAO["Room DAO"]
+    DAO --> DB[("SQLite<br/>matches, players, balls, events")]
+```
+
+**The ball log is the single source of truth.** Every delivery, and every "new batter" or "new bowler" choice, is saved as one row in an ordered log. The score, scorecard, Player of the Match and cards are all calculated by replaying that log through a pure Kotlin `ScoringEngine`. This makes Undo a simple delete, makes crashes harmless, and lets every rule be unit-tested without an emulator.
+
+## Player of the Match formula
+
+Points are judged against the match itself, not against fixed numbers. Gully matches range from 4 overs to 20, on surfaces from concrete to grass.
+
+The match's par rate is: **runs per ball = total runs ÷ total legal balls**.
+
+| Part | Points |
+|---|---|
+| Runs | +1 per run |
+| Boundaries | +1 per four, +2 per six (on top of the runs) |
+| Batting tempo | 0.5 × (runs − balls faced × par rate), when at least 6 balls were faced |
+| Wickets | +20 each |
+| Bowling economy | 1 × (balls bowled × par rate − runs conceded), when at least 6 balls were bowled |
+| Fielding | +8 per catch, run out or stumping |
+
+For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the player from the winning team wins.
+
+## Design
+
+- **Colours:** saffron, Ashoka chakra navy and India green, with white surfaces (pure black in dark mode). Red marks wickets, yellow marks fours, and saffron marks sixes.
+- **Tricolour stripe:** a thin saffron-white-green stripe sits under the navy app bar, and also appears on the scoreboard and player cards.
+- **Fonts:** both are from the Indian Type Foundry and cover Devanagari, so a Hindi version needs no font change.
+  - [Teko](https://fonts.google.com/specimen/Teko): a condensed, scoreboard-style face, used for scores and headings.
+  - [Hind](https://fonts.google.com/specimen/Hind): used for body text.
+
+## How to run
+
+1. Install Android Studio (latest stable).
+2. Clone the repository:
+   ```bash
+   git clone https://github.com/devKiNGCRiC/CricMVP.git
+   ```
+3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
+
+Run the unit tests:
+
+```bash
+./gradlew test
+```
+
+## Licence
+
+Code: [MIT](LICENSE). Fonts: SIL Open Font License (see `app/src/main/assets/licenses/`).
+
+Built by [Raj Roy](https://rajroy.pages.dev) · [GitHub @devKiNGCRiC](https://github.com/devKiNGCRiC)

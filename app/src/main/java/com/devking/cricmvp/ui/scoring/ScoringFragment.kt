@@ -86,6 +86,8 @@ class ScoringFragment : Fragment() {
                 launch { viewModel.uiState.collect(::render) }
                 // KOTLIN NOTE - `::render` is a function reference: pass the function itself as the lambda.
                 launch { viewModel.leave.collect { findNavController().popBackStack() } }
+                // The last ball finished the match: show the result and the Player of the Match.
+                launch { viewModel.showResult.collect { openResult() } }
             }
         }
     }
@@ -93,6 +95,13 @@ class ScoringFragment : Fragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(KEY_AUTO_SHEET, lastAutoSheet)
+    }
+
+    /** Result screen on top of this one: Back returns here, where Undo can still reopen the match. */
+    private fun openResult() {
+        val nav = findNavController()
+        if (nav.currentDestination?.id != R.id.scoringFragment) return // already moved on (double event)
+        nav.navigate(ScoringFragmentDirections.actionScoringToResult(viewModel.matchId))
     }
 
     override fun onDestroyView() {
@@ -285,7 +294,7 @@ class ScoringFragment : Fragment() {
                 getString(R.string.result_abandoned) to (R.string.action_done to { findNavController().popBackStack(); Unit })
             state.phase == Phase.COMPLETED || state.status == MatchStatus.COMPLETED ->
                 (state.resultText ?: state.match?.result.toText(strings, config, MatchStatus.COMPLETED)) to
-                    (R.string.action_done to { findNavController().popBackStack(); Unit })
+                    (R.string.action_see_result to { openResult() })
             state.phase == Phase.INNINGS_BREAK ->
                 getString(R.string.prompt_break, config.teamName(innings.battingTeam.other()), innings.runs + 1) to
                     (R.string.action_start_innings_two to { show(OpenersSheet(), TAG_OPENERS) })

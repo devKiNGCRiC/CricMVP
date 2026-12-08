@@ -14,6 +14,7 @@ import com.devking.cricmvp.domain.engine.ScoringEngine
 import com.devking.cricmvp.domain.engine.UndoPlanner
 import com.devking.cricmvp.domain.engine.WicketRules
 import com.devking.cricmvp.domain.engine.formatOvers
+import com.devking.cricmvp.domain.potm.PotmCalculator
 import com.devking.cricmvp.domain.model.Delivery
 import com.devking.cricmvp.domain.model.EventType
 import com.devking.cricmvp.domain.model.InningsEvent
@@ -66,6 +67,10 @@ class ScoringViewModel(
     private val _leave = Channel<Unit>(Channel.BUFFERED)
     val leave: Flow<Unit> = _leave.receiveAsFlow()
 
+    /** Fires once, the moment this screen finishes the match, to open the result screen. */
+    private val _showResult = Channel<Unit>(Channel.BUFFERED)
+    val showResult: Flow<Unit> = _showResult.receiveAsFlow()
+
     private var snapshot: MatchSnapshot? = null
     private val latest = MutableStateFlow<MatchSnapshot?>(null) // the newest snapshot, for act() to wait on
     private var lastScoreTexts: Pair<String?, String?>? = null
@@ -106,7 +111,11 @@ class ScoringViewModel(
         if (state.phase == Phase.COMPLETED && snap.status == MatchStatus.IN_PROGRESS && completedLog != snap.log) {
             completedLog = snap.log
             val text = state.result.toText(strings, snap.config, MatchStatus.COMPLETED)
-            store.complete(matchId, text, potmPlayerId = null) // Player of the Match: Task 9
+            // Store the Player of the Match with the result, so Home and the cards don't recompute it.
+            val potm = PotmCalculator.playerOfTheMatch(state, snap.log, snap.players)
+            store.complete(matchId, text, potm)
+            // Only here, at the moment of finishing: opening an old finished match must not jump away.
+            _showResult.send(Unit)
         }
     }
 

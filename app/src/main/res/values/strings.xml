@@ -238,4 +238,25 @@
     <string name="a11y_col_maidens">Maidens</string>
     <string name="a11y_col_wickets">Wickets</string>
     <string name="a11y_col_economy">Economy</string>
+
+    <!-- Result screen and Player of the Match -->
+    <string name="title_result">Result</string>
+    <string name="result_innings_line">%1$s %2$d/%3$d (%4$s ov)</string>
+    <string name="potm_label">Player of the Match</string>
+    <string name="potm_points">%1$s pts</string>
+    <string name="potm_points_caption">points</string>
+    <string name="potm_how">How the points add up</string>
+    <string name="potm_formula_note">Tempo and economy compare each player with this match’s own scoring rate, so a slow pitch doesn’t punish anyone.</string>
+    <string name="potm_others">Also in the running</string>
+    <string name="points_runs">Runs</string>
+    <string name="points_boundaries">Boundary bonus</string>
+    <string name="points_tempo">Batting tempo</string>
+    <string name="points_wickets">Wickets</string>
+    <string name="points_economy">Bowling economy</string>
+    <string name="points_fielding">Fielding</string>
+    <string name="figures_batting">%1$d off %2$d</string>
+    <string name="figures_bowling">%1$d for %2$d in %3$s ov</string>
+    <string name="action_scorecard">Scorecard</string>
+    <string name="action_see_result">See result</string>
+    <string name="result_no_potm">No Player of the Match for an abandoned game.</string>
 </resources>

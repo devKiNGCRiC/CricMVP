@@ -16,9 +16,9 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 |---|---|---|
 | <img src="docs/screenshots/scoring-chase.png" width="260" alt="Scoring screen during a run chase, with target and required rate"> | <img src="docs/screenshots/scoring-new-batter.png" width="260" alt="New batter sheet after a wicket"> | <img src="docs/screenshots/scoring-innings-break.png" width="260" alt="Innings break card with the target"> |
 
-| Match history | Scorecard |
-|---|---|
-| <img src="docs/screenshots/home-history.png" width="260" alt="Home with a Resume banner for the live match and past matches below"> | <img src="docs/screenshots/scorecard.png" width="260" alt="Scorecard tab with batting, extras, fall of wickets and bowling"> |
+| Match history | Result and Player of the Match | Scorecard |
+|---|---|---|
+| <img src="docs/screenshots/home-history.png" width="260" alt="Home with a Resume banner for the live match and past matches below"> | <img src="docs/screenshots/result-potm.png" width="260" alt="Result screen with the Player of the Match and the points breakdown"> | <img src="docs/screenshots/scorecard.png" width="260" alt="Scorecard tab with batting, extras, fall of wickets and bowling"> |
 
 More screens will be added as they are built.
 
@@ -34,8 +34,9 @@ More screens will be added as they are built.
 | New match screen (validation, steppers, house rules, scoring mode) | ✅ Done, 11 unit tests |
 | Scoring screen (ball-by-ball pad, sheets, undo, landscape, survives process death) | ✅ Done, 17 unit tests |
 | History and scorecard screens (resume banner, delete, tab per innings) | ✅ Done, 14 unit tests |
-| Player of the Match and the result screen | ⏳ Next |
-| Player cards, Pro mode | Planned |
+| Player of the Match and the result screen | ✅ Done, 14 unit tests |
+| Shareable player cards | ⏳ Next |
+| Pro mode (wagon wheel) | Planned |
 | Release (icon, signing, privacy policy, CI) | Planned |
 
 ## Features
@@ -46,7 +47,7 @@ More screens will be added as they are built.
 - [x] Unlimited undo, including a wicket together with the batter who came in after it
 - [x] Crash-safe: every ball is saved the moment it is tapped, and scoring survives rotation and the app being killed; a "Resume" banner on Home takes you straight back
 - [x] Match history and a full scorecard (batting with dismissals like "c Ravi b Amit", bowling, extras, fall of wickets)
-- [ ] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate
+- [x] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate, with every point shown on the result screen
 - [ ] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match
 - [ ] **Pro scoring mode**: tap where each shot went, and see a wagon wheel on the scorecard and cards
 - [x] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch
@@ -93,7 +94,7 @@ The match's par rate is: **runs per ball = total runs ÷ total legal balls**.
 | Bowling economy | 1 × (balls bowled × par rate − runs conceded), when at least 6 balls were bowled |
 | Fielding | +8 per catch, run out or stumping |
 
-For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the player from the winning team wins.
+For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the player from the winning team wins; if that still doesn't split them, the one with more wickets, catches, run outs and stumpings. The code is [`PotmCalculator.kt`](app/src/main/java/com/devking/cricmvp/domain/potm/PotmCalculator.kt).
 
 ## Design
 
@@ -112,7 +113,7 @@ For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the pl
    ```
 3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
 
-Run the unit tests (82 so far, on the plain JVM, no emulator needed):
+Run the unit tests (96 so far, on the plain JVM, no emulator needed):
 
 ```bash
 ./gradlew test

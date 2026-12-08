@@ -11,7 +11,9 @@ import com.devking.cricmvp.domain.model.WicketType
 import com.devking.cricmvp.ui.common.StringProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -95,8 +97,42 @@ class ScoringViewModelTest {
         advanceUntilIdle()
 
         assertEquals(1, store.completeCalls.size)
-        assertNull(store.completeCalls.single().second) // Player of the Match arrives in Task 9
+        // B1 (id 11) bowled a maiden over at a par of 1 run in 7 balls, then hit the winning run.
+        assertEquals(11L, store.completeCalls.single().second)
         assertEquals(MatchStatus.COMPLETED, store.current!!.status)
+    }
+
+    @Test
+    fun finishingTheMatchOpensTheResultOnce() = runTest {
+        val book = TestLogBuilder(TestLogBuilder.threeASide(overs = 1))
+            .openers().dots(6)
+            .secondInnings().openers(striker = 11, nonStriker = 12, bowler = 1)
+        store.seed(book.config, log = book.log())
+        val vm = viewModel()
+        val opened = mutableListOf<Unit>()
+        // backgroundScope: a coroutine the test cancels for us when it ends.
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.showResult.collect { opened += it } }
+        advanceUntilIdle()
+
+        vm.recordRuns(1, boundary = false)
+        advanceUntilIdle()
+
+        assertEquals(1, opened.size)
+    }
+
+    @Test
+    fun openingAnAlreadyFinishedMatchDoesNotJumpToTheResult() = runTest {
+        val book = TestLogBuilder(TestLogBuilder.threeASide(overs = 1))
+            .openers().dots(6)
+            .secondInnings().openers(striker = 11, nonStriker = 12, bowler = 1).ball(runsOffBat = 1)
+        store.seed(book.config, log = book.log())
+        store.complete(1, "done", potmPlayerId = 11) // already COMPLETED in the database
+        val vm = viewModel()
+        val opened = mutableListOf<Unit>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.showResult.collect { opened += it } }
+        advanceUntilIdle()
+
+        assertEquals(0, opened.size)
     }
 
     @Test

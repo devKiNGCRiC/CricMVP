@@ -124,14 +124,18 @@ class HomeFragment : Fragment() {
         adapter.submitList(state.rows)
     }
 
-    /** Finished and abandoned matches open their scorecard; an unfinished one goes back to scoring. */
+    /**
+     * Where a card leads: a finished match to its result (winner + Player of the Match, then the
+     * scorecard one tap away), an abandoned one straight to its scorecard, an unfinished one to scoring.
+     */
     private fun open(row: MatchRow) {
-        if (row.status == MatchStatus.IN_PROGRESS) {
-            resume(row.id)
-        } else {
-            // Safe Args generated HomeFragmentDirections from nav_graph.xml: the matchId argument is type-checked.
-            findNavController().navigate(HomeFragmentDirections.actionHomeToScorecard(row.id))
+        // Safe Args generated HomeFragmentDirections from nav_graph.xml: the matchId argument is type-checked.
+        val action = when (row.status) {
+            MatchStatus.IN_PROGRESS -> HomeFragmentDirections.actionHomeToScoring(row.id)
+            MatchStatus.COMPLETED -> HomeFragmentDirections.actionHomeToResult(row.id)
+            MatchStatus.ABANDONED -> HomeFragmentDirections.actionHomeToScorecard(row.id)
         }
+        findNavController().navigate(action)
     }
 
     fun resume(matchId: Long) {

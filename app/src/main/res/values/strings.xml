@@ -176,4 +176,66 @@
     <string name="undo_completed_message">The result will be cleared until the match finishes again.</string>
     <string name="undo_completed_confirm">Undo</string>
     <string name="cancel">Cancel</string>
+
+    <!-- Scorecard: how each batter got out, in scorebook shorthand -->
+    <string name="dismissal_not_out">not out</string>
+    <string name="dismissal_retired_hurt">retired hurt</string>
+    <string name="dismissal_retired_out">retired out</string>
+    <string name="dismissal_bowled">b %1$s</string>
+    <string name="dismissal_caught">c %1$s b %2$s</string>
+    <string name="dismissal_caught_and_bowled">c &amp; b %1$s</string>
+    <string name="dismissal_caught_unknown">caught b %1$s</string>
+    <string name="dismissal_lbw">lbw b %1$s</string>
+    <string name="dismissal_run_out">run out (%1$s)</string>
+    <string name="dismissal_run_out_unknown">run out</string>
+    <string name="dismissal_stumped">st %1$s b %2$s</string>
+    <string name="dismissal_stumped_unknown">stumped b %1$s</string>
+    <string name="dismissal_hit_wicket">hit wicket b %1$s</string>
+
+    <!-- Home: history and resume -->
+    <string name="home_resume_label">Match in progress</string>
+    <string name="home_resume_action">Resume</string>
+    <string name="home_resume_not_started">No balls bowled yet</string>
+    <string name="home_history_title">Past matches</string>
+    <string name="home_team_score">%1$s %2$s</string>
+    <string name="home_yet_to_bat">Yet to bat</string>
+    <string name="a11y_delete_match">Delete match</string>
+    <string name="delete_match_title">Delete this match?</string>
+    <string name="delete_match_message">%1$s v %2$s and its ball-by-ball record will be removed. This can’t be undone.</string>
+    <string name="delete_match_confirm">Delete</string>
+    <string name="finish_first_title">A match is still going</string>
+    <string name="finish_first_message">Finish or abandon %1$s v %2$s before starting a new one.</string>
+
+    <!-- Scorecard -->
+    <string name="title_scorecard">Scorecard</string>
+    <string name="scorecard_total">%1$d/%2$d (%3$s ov)</string>
+    <string name="scorecard_extras_detail">%1$d (wd %2$d, nb %3$d, b %4$d, lb %5$d)</string>
+    <string name="scorecard_fow_item">%1$d-%2$d (%3$s, %4$s)</string>
+    <string name="scorecard_batter">Batter</string>
+    <string name="scorecard_bowler">Bowler</string>
+    <string name="scorecard_extras">Extras</string>
+    <string name="scorecard_total_label">Total</string>
+    <string name="scorecard_yet_to_bat">Yet to bat: %1$s</string>
+    <string name="scorecard_fow">Fall of wickets</string>
+    <string name="scorecard_no_wickets">No wickets fell</string>
+    <string name="scorecard_empty">No balls were bowled in this match.</string>
+    <string name="scorecard_no_stat">–</string>
+    <string name="col_runs">R</string>
+    <string name="col_balls">B</string>
+    <string name="col_fours">4s</string>
+    <string name="col_sixes">6s</string>
+    <string name="col_strike_rate">SR</string>
+    <string name="col_overs">O</string>
+    <string name="col_maidens">M</string>
+    <string name="col_wickets">W</string>
+    <string name="col_economy">Econ</string>
+    <string name="a11y_col_runs">Runs</string>
+    <string name="a11y_col_balls">Balls</string>
+    <string name="a11y_col_fours">Fours</string>
+    <string name="a11y_col_sixes">Sixes</string>
+    <string name="a11y_col_strike_rate">Strike rate</string>
+    <string name="a11y_col_overs">Overs</string>
+    <string name="a11y_col_maidens">Maidens</string>
+    <string name="a11y_col_wickets">Wickets</string>
+    <string name="a11y_col_economy">Economy</string>
 </resources>

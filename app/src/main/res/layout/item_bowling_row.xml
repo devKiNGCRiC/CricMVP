@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One bowling line: name, then O M R W Econ. Also used as the header row. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="10dp">
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurface"
+        tools:text="Bumrah" />
+
+    <TextView
+        android:id="@+id/overs"
+        style="@style/Widget.CricMVP.StatColumn"
+        android:layout_width="@dimen/stat_col_wide"
+        tools:text="2.0" />
+
+    <TextView
+        android:id="@+id/maidens"
+        style="@style/Widget.CricMVP.StatColumn"
+        tools:text="0" />
+
+    <TextView
+        android:id="@+id/runs"
+        style="@style/Widget.CricMVP.StatColumn"
+        tools:text="14" />
+
+    <TextView
+        android:id="@+id/wickets"
+        style="@style/Widget.CricMVP.StatColumn"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorOnSurface"
+        tools:text="2" />
+
+    <TextView
+        android:id="@+id/economy"
+        style="@style/Widget.CricMVP.StatColumn"
+        android:layout_width="@dimen/stat_col_rate"
+        tools:text="7.00" />
+</LinearLayout>

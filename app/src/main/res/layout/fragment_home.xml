@@ -1,22 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Home screen (Task 8 turns it into the match history list).
-    Material guideline: an Extended FAB holds the screen's main action ("New match"),
-    bottom-right with 16dp margins. In Material 3 it uses the primary container colour:
-    saffron with navy text in this theme.
+    Home: the match in progress (navy banner), then past matches, newest first.
+    Material guidelines followed:
+    - The Extended FAB holds the screen's one main action ("New match"), bottom-right, 16dp margins.
+    - The list pads its bottom (clipToPadding=false) so the FAB never hides the last card.
+    - The resume banner reuses the scoreboard's navy panel, so "this is the live match" reads the
+      same on Home and on the scoring screen.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/resume_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/role_chakra_panel"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_resume_label"
+                        android:textAppearance="@style/TextAppearance.CricMVP.Scoreboard.Label" />
+
+                    <TextView
+                        android:id="@+id/resume_teams"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="@color/white"
+                        tools:text="Hojai Tigers v Lanka Warriors" />
+
+                    <View
+                        android:layout_width="48dp"
+                        android:layout_height="3dp"
+                        android:layout_marginVertical="8dp"
+                        android:background="@drawable/tiranga_rule" />
+
+                    <TextView
+                        android:id="@+id/resume_score"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.CricMVP.Scoreboard.Stat"
+                        tools:text="Hojai Tigers 45/3 (4.2)" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/resume_button"
+                    style="@style/Widget.CricMVP.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/home_resume_action" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/history_title"
+            style="@style/Widget.CricMVP.SectionHeading"
+            android:layout_marginTop="20dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/home_history_title" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/history"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="96dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_match" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/empty_state"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="24dp"
         android:paddingTop="48dp"
-        android:paddingEnd="24dp">
+        android:paddingEnd="24dp"
+        android:visibility="gone">
 
         <TextView
             android:id="@+id/empty_title"

@@ -16,6 +16,10 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 |---|---|---|
 | <img src="docs/screenshots/scoring-chase.png" width="260" alt="Scoring screen during a run chase, with target and required rate"> | <img src="docs/screenshots/scoring-new-batter.png" width="260" alt="New batter sheet after a wicket"> | <img src="docs/screenshots/scoring-innings-break.png" width="260" alt="Innings break card with the target"> |
 
+| Match history | Scorecard |
+|---|---|
+| <img src="docs/screenshots/home-history.png" width="260" alt="Home with a Resume banner for the live match and past matches below"> | <img src="docs/screenshots/scorecard.png" width="260" alt="Scorecard tab with batting, extras, fall of wickets and bowling"> |
+
 More screens will be added as they are built.
 
 ## Progress
@@ -29,8 +33,9 @@ More screens will be added as they are built.
 | Room database and repository (4 tables, exported schema, cascade deletes) | ✅ Done, 4 instrumented tests |
 | New match screen (validation, steppers, house rules, scoring mode) | ✅ Done, 11 unit tests |
 | Scoring screen (ball-by-ball pad, sheets, undo, landscape, survives process death) | ✅ Done, 17 unit tests |
-| History and scorecard screens | ⏳ Next |
-| Player of the Match, player cards, Pro mode | Planned |
+| History and scorecard screens (resume banner, delete, tab per innings) | ✅ Done, 14 unit tests |
+| Player of the Match and the result screen | ⏳ Next |
+| Player cards, Pro mode | Planned |
 | Release (icon, signing, privacy policy, CI) | Planned |
 
 ## Features
@@ -39,8 +44,8 @@ More screens will be added as they are built.
 - [x] Match setup: team names, overs, players, who bats first, Basic or Pro mode
 - [x] Ball-by-ball scoring: runs, wides, no-balls, byes, leg-byes, all wicket types, strike rotation, overs, target, result
 - [x] Unlimited undo, including a wicket together with the batter who came in after it
-- [x] Crash-safe: every ball is saved the moment it is tapped, and scoring survives rotation and the app being killed (a "Resume match" banner on Home comes next)
-- [ ] Match history and a full scorecard (batting, bowling, extras, fall of wickets)
+- [x] Crash-safe: every ball is saved the moment it is tapped, and scoring survives rotation and the app being killed; a "Resume" banner on Home takes you straight back
+- [x] Match history and a full scorecard (batting with dismissals like "c Ravi b Amit", bowling, extras, fall of wickets)
 - [ ] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate
 - [ ] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match
 - [ ] **Pro scoring mode**: tap where each shot went, and see a wagon wheel on the scorecard and cards
@@ -107,7 +112,7 @@ For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the pl
    ```
 3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
 
-Run the unit tests (68 so far, on the plain JVM, no emulator needed):
+Run the unit tests (82 so far, on the plain JVM, no emulator needed):
 
 ```bash
 ./gradlew test

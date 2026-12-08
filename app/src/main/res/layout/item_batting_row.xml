@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One batting line: name and how out on the left, then R B 4s 6s SR in fixed-width columns.
+    The same layout is the header row (ScorecardFragment fills it with column labels).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="10dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Rohit" />
+
+        <TextView
+            android:id="@+id/how_out"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="c Jadeja b Bumrah" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/runs"
+        style="@style/Widget.CricMVP.StatColumn"
+        android:layout_width="@dimen/stat_col_wide"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorOnSurface"
+        tools:text="34" />
+
+    <TextView
+        android:id="@+id/balls"
+        style="@style/Widget.CricMVP.StatColumn"
+        tools:text="21" />
+
+    <TextView
+        android:id="@+id/fours"
+        style="@style/Widget.CricMVP.StatColumn"
+        tools:text="4" />
+
+    <TextView
+        android:id="@+id/sixes"
+        style="@style/Widget.CricMVP.StatColumn"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/strike_rate"
+        style="@style/Widget.CricMVP.StatColumn"
+        android:layout_width="@dimen/stat_col_rate"
+        tools:text="161.9" />
+</LinearLayout>

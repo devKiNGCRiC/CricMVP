@@ -10,7 +10,6 @@ import com.devking.cricmvp.domain.model.Player
 import com.devking.cricmvp.domain.model.Team
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
 
 /**
@@ -24,6 +23,10 @@ class FakeMatchStore : MatchStore {
     val completeCalls = mutableListOf<Pair<String, Long?>>()
     val undoCalls = mutableListOf<List<LogItem>>()
     var addCalls = 0
+    val deletedIds = mutableListOf<Long>()
+
+    /** What the Home screen's history list shows; tests set it directly. */
+    val history = MutableStateFlow<List<MatchEntity>>(emptyList())
 
     private val snapshot = MutableStateFlow<MatchSnapshot?>(null)
     private var nextId = 1L
@@ -45,7 +48,7 @@ class FakeMatchStore : MatchStore {
 
     override fun observeMatch(matchId: Long): Flow<MatchSnapshot> = snapshot.filterNotNull()
 
-    override fun observeHistory(): Flow<List<MatchEntity>> = emptyFlow()
+    override fun observeHistory(): Flow<List<MatchEntity>> = history
 
     override suspend fun inProgressMatchId(): Long? = snapshot.value?.matchId
 
@@ -87,6 +90,8 @@ class FakeMatchStore : MatchStore {
     }
 
     override suspend fun delete(matchId: Long) {
-        snapshot.value = null
+        deletedIds += matchId
+        history.value = history.value.filter { it.id != matchId }
+        if (snapshot.value?.matchId == matchId) snapshot.value = null
     }
 }

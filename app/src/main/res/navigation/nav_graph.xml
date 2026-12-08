@@ -22,6 +22,12 @@
         <action
             android:id="@+id/action_home_to_newMatch"
             app:destination="@id/newMatchFragment" />
+        <action
+            android:id="@+id/action_home_to_scoring"
+            app:destination="@id/scoringFragment" />
+        <action
+            android:id="@+id/action_home_to_scorecard"
+            app:destination="@id/scorecardFragment" />
     </fragment>
 
     <fragment
@@ -42,6 +48,16 @@
         android:name="com.devking.cricmvp.ui.scoring.ScoringFragment"
         android:label="@string/title_scoring"
         tools:layout="@layout/fragment_scoring">
+        <argument
+            android:name="matchId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scorecardFragment"
+        android:name="com.devking.cricmvp.ui.scorecard.ScorecardFragment"
+        android:label="@string/title_scorecard"
+        tools:layout="@layout/fragment_scorecard">
         <argument
             android:name="matchId"
             app:argType="long" />

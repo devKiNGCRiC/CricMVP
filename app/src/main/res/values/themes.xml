@@ -208,6 +208,17 @@
     </style>
 
     <!-- Text on the navy scoreboard -->
+    <!-- A scorecard number column: fixed width, end-aligned, tabular figures (all digits the same width). -->
+    <style name="Widget.CricMVP.StatColumn" parent="">
+        <item name="android:layout_width">@dimen/stat_col</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
     <style name="TextAppearance.CricMVP.Scoreboard.Label" parent="TextAppearance.CricMVP.LabelLarge">
         <item name="android:textColor">@color/chakra_navy_light</item>
     </style>

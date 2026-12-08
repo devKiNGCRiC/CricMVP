@@ -10,10 +10,12 @@ import com.devking.cricmvp.domain.model.InningsEvent
 import com.devking.cricmvp.domain.model.InningsState
 import com.devking.cricmvp.domain.model.LogItem
 import com.devking.cricmvp.domain.model.MatchConfig
+import com.devking.cricmvp.domain.model.MatchResult
 import com.devking.cricmvp.domain.model.MatchState
 import com.devking.cricmvp.domain.model.Phase
 import com.devking.cricmvp.domain.model.Player
 import com.devking.cricmvp.domain.model.Team
+import com.devking.cricmvp.domain.model.WicketType
 
 /**
  * THE SCORING ENGINE: turns the ball-by-ball log into the current match state.
@@ -61,21 +63,53 @@ object ScoringEngine {
         }
         if (books.isEmpty()) books += newBook(config, books)
 
+        val result = resultOf(config, books)
         val innings = books.map { it.toState() }
-        return MatchState(innings = innings, phase = phaseOf(books.last()), result = null)
+        return MatchState(innings = innings, phase = phaseOf(books.last(), result), result = result)
     }
 
     private fun newBook(config: MatchConfig, existing: List<InningsBook>): InningsBook {
         val number = existing.size + 1
         val battingTeam = if (number == 1) config.battingFirst else config.battingFirst.other()
         val target = if (number == 2) existing[0].runs + 1 else null
-        return InningsBook(number, battingTeam, target)
+        return InningsBook(config, number, battingTeam, target)
+    }
+
+    /**
+     * The result, once the second innings is over. null while the match is still going.
+     *  - chasing side reached the target  -> won by (wickets that make all out - wickets lost)
+     *  - chasing side fell short          -> side batting first won by (target - 1 - runs)
+     *  - scores level                     -> tie (winner = null)
+     */
+    private fun resultOf(config: MatchConfig, books: List<InningsBook>): MatchResult? {
+        if (books.size < 2 || !books[1].isComplete) return null
+        val chase = books[1]
+        val target = chase.target ?: return null
+        // KOTLIN NOTE - Elvis operator `?:` = "if the left side is null, use the right side".
+        // Here the right side is `return null`, which exits the function early.
+        // Java: if (chase.target == null) return null; int target = chase.target;
+        return when {
+            chase.runs >= target -> MatchResult(
+                winner = chase.battingTeam,
+                marginRuns = null,
+                marginWickets = config.allOutWickets - chase.wickets,
+            )
+            chase.runs == target - 1 -> MatchResult(winner = null, marginRuns = null, marginWickets = null)
+            else -> MatchResult(
+                winner = chase.battingTeam.other(),
+                marginRuns = target - 1 - chase.runs,
+                marginWickets = null,
+            )
+        }
     }
 
     /** What the scorer must do next, in priority order. */
-    private fun phaseOf(book: InningsBook): Phase = when {
-        // `when` without an argument = a clean if / else-if chain.
-        book.batting.size < 2 || book.bowling.isEmpty() -> Phase.NEEDS_OPENERS
+    private fun phaseOf(book: InningsBook, result: MatchResult?): Phase = when {
+        // `when` without an argument = a clean if / else-if chain; the first true branch wins.
+        result != null -> Phase.COMPLETED
+        book.isComplete -> Phase.INNINGS_BREAK
+        book.deliveries == 0 && (book.batting.size < 2 || book.bowling.isEmpty()) -> Phase.NEEDS_OPENERS
+        book.strikerId == null || (book.nonStrikerId == null && !book.isLastManAlone) -> Phase.NEEDS_BATTER
         book.bowlerId == null -> Phase.NEEDS_BOWLER
         else -> Phase.IN_PLAY
     }
@@ -89,6 +123,7 @@ object ScoringEngine {
  * KOTLIN NOTE - `private class` at file level = visible only in this file.
  */
 private class InningsBook(
+    val config: MatchConfig,
     val number: Int,
     val battingTeam: Team,
     val target: Int?,
@@ -105,6 +140,7 @@ private class InningsBook(
     var bowlerId: Long? = null
     var lastOverBowlerId: Long? = null
     var runsConcededThisOver = 0
+    var deliveries = 0
     val currentOver = mutableListOf<Delivery>()
     val fallOfWickets = mutableListOf<FallOfWicket>()
 
@@ -112,7 +148,22 @@ private class InningsBook(
     val batting = LinkedHashMap<Long, BatterTally>()
     val bowling = LinkedHashMap<Long, BowlerTally>()
 
+    /**
+     * "Last man stands": when only one batter is left, they bat alone. Strike never changes
+     * and nobody is needed at the other end.
+     */
+    val isLastManAlone: Boolean
+        get() = config.lastManStands && wickets == config.playersPerTeam - 1
+
+    /** The innings ends on: overs used up, all out, or (second innings) target reached. */
+    val isComplete: Boolean
+        get() = legalBalls >= config.ballsPerInnings ||
+            wickets >= config.allOutWickets ||
+            (target != null && runs >= target)
+
     fun applyDelivery(d: Delivery) {
+        deliveries += 1
+
         // --- 1. Runs for the team -------------------------------------------------------
         val penalty = (if (d.isWide) 1 else 0) + (if (d.isNoBall) 1 else 0)
         runs += d.runsOffBat + d.byes + d.legByes + penalty
@@ -143,17 +194,46 @@ private class InningsBook(
         runsConcededThisOver += charged
         currentOver += d
 
-        // --- 5. Wickets: Task 3 -------------------------------------------------------------
-        if (d.wicketType != null) TODO("Wickets are handled in Task 3")
-
-        // --- 6. Strike: odd runs RUN swap ends. A boundary is not run. ---------------------
+        // --- 5. Strike: odd runs RUN swap ends. A boundary is not run. ---------------------
+        //        Done BEFORE removing a run-out batter, so we know which end they were running to.
         val runsRun = (if (d.isBoundary) 0 else d.runsOffBat) + d.byes + d.legByes
         if (runsRun % 2 == 1) swapStrike()
 
-        // --- 7. End of over after 6 legal balls --------------------------------------------
-        if (d.isLegal) {
-            legalBalls += 1
-            if (legalBalls % 6 == 0) endOver()
+        // --- 6. Legal ball count ----------------------------------------------------------
+        if (d.isLegal) legalBalls += 1
+
+        // --- 7. Wicket ---------------------------------------------------------------------
+        if (d.wicketType != null) {
+            // Run out: whoever the scorer picked. Every other dismissal: the striker.
+            val outId = if (d.wicketType == WicketType.RUN_OUT) d.dismissedPlayerId ?: d.strikerId else d.strikerId
+            batterTally(outId).dismissal = d
+            if (d.wicketType.creditsBowler) bowler.wickets += 1
+            recordWicket(outId)
+        }
+
+        // --- 8. End of over after 6 legal balls (batters change ends) ----------------------
+        if (d.isLegal && legalBalls % 6 == 0) endOver()
+    }
+
+    /** Count a wicket, note the fall of wicket and empty that batter's end. */
+    private fun recordWicket(outId: Long) {
+        wickets += 1
+        fallOfWickets += FallOfWicket(wicketNumber = wickets, score = runs, playerId = outId, legalBalls = legalBalls)
+        removeFromCrease(outId)
+        settleLastMan()
+    }
+
+    /** Take a batter off the field (out or retired): their end becomes empty (null). */
+    private fun removeFromCrease(id: Long) {
+        if (strikerId == id) strikerId = null
+        if (nonStrikerId == id) nonStrikerId = null
+    }
+
+    /** If only the last man is left, they take strike and the other end stays empty. */
+    private fun settleLastMan() {
+        if (isLastManAlone) {
+            strikerId = strikerId ?: nonStrikerId
+            nonStrikerId = null
         }
     }
 
@@ -164,13 +244,24 @@ private class InningsBook(
                 bowlerId = e.playerId
                 bowlerTally(e.playerId) // make sure they appear in the bowling list
             }
-            EventType.RETIRED_HURT, EventType.RETIRED_OUT -> TODO("Retirements are handled in Task 3")
+            // Retired hurt: leaves the field, NOT out, may come back later as a NEW_BATTER.
+            EventType.RETIRED_HURT -> {
+                batterTally(e.playerId).retired = EventType.RETIRED_HURT
+                removeFromCrease(e.playerId)
+            }
+            // Retired out: counts as a wicket, but no bowler gets credit and no ball is bowled.
+            EventType.RETIRED_OUT -> {
+                batterTally(e.playerId).retired = EventType.RETIRED_OUT
+                recordWicket(e.playerId)
+            }
         }
     }
 
     /** Put a batter at the end they chose. If that end is taken, its batter moves to the empty end. */
     private fun placeBatter(id: Long, onStrike: Boolean) {
-        batterTally(id)
+        // A retired-hurt batter coming back continues their own innings.
+        val tally = batterTally(id)
+        if (tally.retired == EventType.RETIRED_HURT) tally.retired = null
         if (onStrike) {
             if (nonStrikerId == null) nonStrikerId = strikerId
             strikerId = id
@@ -181,6 +272,7 @@ private class InningsBook(
     }
 
     private fun swapStrike() {
+        if (isLastManAlone) return // nobody to swap with
         // KOTLIN NOTE - `val` inside a function = a local constant (Java: final Long previous = ...).
         val previousStriker = strikerId
         strikerId = nonStrikerId
@@ -225,9 +317,20 @@ private class InningsBook(
         fallOfWickets = fallOfWickets.toList(),
         currentOver = currentOver.toList(),
         target = target,
-        isComplete = false,
-        vacantEndIsStrike = null,
+        isComplete = isComplete,
+        vacantEndIsStrike = vacantEndIsStrike(),
     )
+
+    /**
+     * After a wicket or retirement, one end is empty. true = the striker's end, so by default
+     * the new batter faces the next ball. null when nobody is needed.
+     */
+    private fun vacantEndIsStrike(): Boolean? = when {
+        isComplete || isLastManAlone -> null
+        strikerId == null && nonStrikerId != null -> true
+        nonStrikerId == null && strikerId != null -> false
+        else -> null
+    }
 }
 
 /** Mutable counters for one batter during a replay. */

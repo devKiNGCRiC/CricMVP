@@ -1,9 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The app theme. Written ONCE: colour values come from @color/role_* which have
+    a light version (values/theme_colors.xml) and a dark version (values-night/theme_colors.xml).
+
+    Parent Theme.Material3.DayNight.NoActionBar: Material 3 widgets, follows the phone's
+    dark mode, and no built-in action bar (we place our own MaterialToolbar in the layout).
+-->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.CricMVP" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Colour roles -->
+        <item name="colorPrimary">@color/role_primary</item>
+        <item name="colorOnPrimary">@color/role_on_primary</item>
+        <item name="colorPrimaryContainer">@color/role_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/role_on_primary_container</item>
+        <item name="colorSecondary">@color/role_secondary</item>
+        <item name="colorOnSecondary">@color/role_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/role_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/role_on_secondary_container</item>
+        <item name="colorTertiary">@color/role_tertiary</item>
+        <item name="colorOnTertiary">@color/role_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/role_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/role_on_tertiary_container</item>
+        <item name="colorError">@color/role_error</item>
+        <item name="colorOnError">@color/role_on_error</item>
+        <item name="colorErrorContainer">@color/role_error_container</item>
+        <item name="colorOnErrorContainer">@color/role_on_error_container</item>
+        <item name="android:colorBackground">@color/role_surface</item>
+        <item name="colorOnBackground">@color/role_on_surface</item>
+        <item name="colorSurface">@color/role_surface</item>
+        <item name="colorOnSurface">@color/role_on_surface</item>
+        <item name="colorSurfaceVariant">@color/role_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/role_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/role_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/role_surface_low</item>
+        <item name="colorSurfaceContainer">@color/role_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/role_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/role_surface_highest</item>
+        <item name="colorOutline">@color/role_outline</item>
+        <item name="colorOutlineVariant">@color/role_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/role_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/role_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/role_inverse_primary</item>
+
+        <!-- Type roles (see type.xml) -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.CricMVP.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.CricMVP.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.CricMVP.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.CricMVP.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.CricMVP.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.CricMVP.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.CricMVP.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.CricMVP.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.CricMVP.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.CricMVP.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.CricMVP.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.CricMVP.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.CricMVP.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.CricMVP.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.CricMVP.LabelSmall</item>
+        <!-- Plain TextViews without a textAppearance still get Hind -->
+        <item name="android:fontFamily">@font/hind_regular</item>
+        <item name="fontFamily">@font/hind_regular</item>
+
+        <!--
+            Shapes: corner size follows hierarchy instead of one radius everywhere.
+            Small (chips, inputs) 6dp, Medium (cards) 14dp, Large (sheets, panels) 24dp.
+        -->
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.CricMVP.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.CricMVP.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.CricMVP.Large</item>
+
+        <!-- Widgets -->
+        <item name="materialButtonStyle">@style/Widget.CricMVP.Button</item>
+        <item name="toolbarStyle">@style/Widget.CricMVP.Toolbar</item>
+
+        <!-- Edge-to-edge: system bars are transparent and drawn over by our navy app bar. -->
+        <item name="android:statusBarColor" tools:targetApi="34">@android:color/transparent</item>
+        <item name="android:navigationBarColor" tools:targetApi="34">@android:color/transparent</item>
     </style>
 
     <style name="Theme.CricMVP" parent="Base.Theme.CricMVP" />
+
+    <!-- Shapes -->
+    <style name="ShapeAppearance.CricMVP.Small" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerSize">6dp</item>
+    </style>
+    <style name="ShapeAppearance.CricMVP.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">14dp</item>
+    </style>
+    <style name="ShapeAppearance.CricMVP.Large" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!--
+        Main action button: saffron fill with navy text (the flag's top band).
+        Material guideline: one high-emphasis (filled) button per screen for the main action.
+    -->
+    <style name="Widget.CricMVP.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/button_primary_bg</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+        <item name="iconTint">@color/button_primary_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.CricMVP.LabelLarge</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <!-- App bar: chakra navy panel with a white Teko title. -->
+    <style name="Widget.CricMVP.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/role_chakra_panel</item>
+        <item name="titleTextAppearance">@style/TextAppearance.CricMVP.AppBarTitle</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="subtitleTextColor">@color/chakra_navy_light</item>
+        <item name="navigationIconTint">@color/white</item>
+    </style>
 </resources>

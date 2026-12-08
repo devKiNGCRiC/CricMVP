@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DARK mode colour roles (same names as values/theme_colors.xml).
+    Pure black background (saves battery on OLED, strong contrast outdoors),
+    with raised surfaces in deep chakra navy instead of the usual grey.
+-->
+<resources>
+    <color name="role_primary">@color/saffron</color>
+    <color name="role_on_primary">@color/chakra_navy_deep</color>
+    <color name="role_primary_container">@color/saffron</color>
+    <color name="role_on_primary_container">@color/chakra_navy_deep</color>
+
+    <color name="role_secondary">@color/india_green_light</color>
+    <color name="role_on_secondary">#FF003A00</color>
+    <color name="role_secondary_container">#FF0E5A08</color>
+    <color name="role_on_secondary_container">#FFC9F5C3</color>
+
+    <color name="role_tertiary">@color/chakra_navy_light</color>
+    <color name="role_on_tertiary">@color/chakra_navy_deep</color>
+    <color name="role_tertiary_container">#FF1E3192</color>
+    <color name="role_on_tertiary_container">#FFDDE3FF</color>
+
+    <color name="role_error">@color/error_dark</color>
+    <color name="role_on_error">#FF690005</color>
+    <color name="role_error_container">#FF93000A</color>
+    <color name="role_on_error_container">#FFFFDAD6</color>
+
+    <color name="role_surface">@color/night_surface</color>
+    <color name="role_on_surface">@color/white</color>
+    <color name="role_surface_variant">@color/night_surface_raised</color>
+    <color name="role_on_surface_variant">@color/night_ink_soft</color>
+    <color name="role_surface_lowest">#FF000000</color>
+    <color name="role_surface_low">#FF050B24</color>
+    <color name="role_surface_container">#FF0A1438</color>
+    <color name="role_surface_high">@color/night_surface_raised</color>
+    <color name="role_surface_highest">@color/night_surface_high</color>
+    <color name="role_outline">#FF6D77A0</color>
+    <color name="role_outline_variant">@color/night_line</color>
+    <color name="role_inverse_surface">@color/white</color>
+    <color name="role_inverse_on_surface">@color/chakra_navy_deep</color>
+    <color name="role_inverse_primary">@color/saffron_deep</color>
+
+    <color name="role_chakra_panel">@color/chakra_navy_deep</color>
+</resources>

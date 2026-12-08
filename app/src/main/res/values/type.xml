@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Type scale. Material 3 guideline: use the named type roles (Display, Headline, Title,
+    Body, Label) instead of random text sizes, so hierarchy is consistent on every screen.
+
+    Teko  -> Display + Headline (scores, overs, screen titles): condensed, scoreboard feel.
+    Hind  -> Title, Body, Label (everything you read or tap).
+    Sizes use sp so they grow with the user's font-size setting (accessibility).
+-->
+<resources>
+    <!-- Teko roles. Teko sits low in its box, so we trim the extra padding above it. -->
+    <style name="TextAppearance.CricMVP.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/teko</item>
+        <item name="android:fontFamily">@font/teko</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">72sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.CricMVP.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/teko</item>
+        <item name="android:fontFamily">@font/teko</item>
+        <item name="android:textSize">56sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.CricMVP.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/teko</item>
+        <item name="android:fontFamily">@font/teko</item>
+        <item name="android:textSize">44sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.CricMVP.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/teko</item>
+        <item name="android:fontFamily">@font/teko</item>
+        <item name="android:textSize">36sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.CricMVP.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/teko</item>
+        <item name="android:fontFamily">@font/teko</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="TextAppearance.CricMVP.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/teko</item>
+        <item name="android:fontFamily">@font/teko</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Hind roles -->
+    <style name="TextAppearance.CricMVP.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/hind_semibold</item>
+        <item name="android:fontFamily">@font/hind_semibold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="TextAppearance.CricMVP.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/hind_semibold</item>
+        <item name="android:fontFamily">@font/hind_semibold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TextAppearance.CricMVP.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/hind_semibold</item>
+        <item name="android:fontFamily">@font/hind_semibold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.CricMVP.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/hind_regular</item>
+        <item name="android:fontFamily">@font/hind_regular</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TextAppearance.CricMVP.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/hind_regular</item>
+        <item name="android:fontFamily">@font/hind_regular</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.CricMVP.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/hind_regular</item>
+        <item name="android:fontFamily">@font/hind_regular</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.CricMVP.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/hind_semibold</item>
+        <item name="android:fontFamily">@font/hind_semibold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+    <style name="TextAppearance.CricMVP.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/hind_medium</item>
+        <item name="android:fontFamily">@font/hind_medium</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="TextAppearance.CricMVP.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/hind_medium</item>
+        <item name="android:fontFamily">@font/hind_medium</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- App bar title: Teko, larger than the Material default so it reads like a sign. -->
+    <style name="TextAppearance.CricMVP.AppBarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/teko</item>
+        <item name="android:fontFamily">@font/teko</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>

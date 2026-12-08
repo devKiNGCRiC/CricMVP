@@ -1,3 +1,14 @@
 <resources>
+    <!--
+        Every piece of text the user sees lives here, never hard-coded in layouts or Kotlin.
+        That lets us add values-hi/strings.xml later for a Hindi version without touching code.
+    -->
     <string name="app_name">CricMVP</string>
+
+    <!-- Screen titles (shown in the app bar by the Navigation component) -->
+    <string name="title_home">CricMVP</string>
+
+    <!-- Home -->
+    <string name="home_empty_title">No matches yet</string>
+    <string name="home_empty_body">Score your first match ball by ball. CricMVP picks the Player of the Match and makes a card for every player.</string>
 </resources>

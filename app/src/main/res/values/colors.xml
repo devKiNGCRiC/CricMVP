@@ -1,5 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    CricMVP palette: built from the Indian tricolour.
+    Material 3 guideline: colours are given ROLES (primary, secondary, surface...)
+    instead of being used directly in layouts. Layouts ask for "?attr/colorPrimary",
+    so light and dark mode can swap values without touching any screen.
+
+    Raw brand colours (never change these):
+      saffron  #FF9933  - flag saffron, main action buttons
+      white    #FFFFFF  - flag white, surfaces
+      green    #138808  - flag India green, wins / runs
+      chakra   #0B1F6B  - Ashoka Chakra navy, scoreboard and app bar
+-->
 <resources>
-    <color name="black">#FF000000</color>
+    <!-- Brand -->
+    <color name="saffron">#FFFF9933</color>
+    <color name="saffron_deep">#FFB85600</color>   <!-- saffron dark enough for text on white (4.6:1) -->
+    <color name="india_green">#FF138808</color>
+    <color name="india_green_light">#FF5FD35A</color>
+    <color name="chakra_navy">#FF0B1F6B</color>
+    <color name="chakra_navy_deep">#FF06113D</color>
+    <color name="chakra_navy_light">#FFA9B8FF</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- Cricket meaning colours (used for ball chips, cards) -->
+    <color name="ball_four">#FFFFC72C</color>      <!-- yellow: boundary four -->
+    <color name="ball_six">#FFFF9933</color>       <!-- saffron: six -->
+    <color name="ball_wicket">#FFD32F2F</color>    <!-- red: wicket -->
+    <color name="ball_extra">#FFFF6F00</color>     <!-- orange: wide / no-ball -->
+
+    <!-- Neutrals (cool grey, picked to sit with navy rather than default Material grey) -->
+    <color name="ink">#FF000000</color>
+    <color name="ink_soft">#FF4A5170</color>
+    <color name="paper_tint">#FFF4F6FB</color>
+    <color name="line">#FFD5D9E6</color>
+    <color name="line_strong">#FF79809A</color>
+    <color name="night_surface">#FF000000</color>
+    <color name="night_surface_raised">#FF0E1A4A</color>
+    <color name="night_surface_high">#FF162463</color>
+    <color name="night_line">#FF2E3A6E</color>
+    <color name="night_ink_soft">#FFB7BED8</color>
+    <color name="error_light">#FFC62828</color>
+    <color name="error_dark">#FFFF8A80</color>
 </resources>

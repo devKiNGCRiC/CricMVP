@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    LIGHT mode colour roles. values-night/theme_colors.xml has the same names with dark values.
+    themes.xml points every Material role at these, so the theme itself is written only once.
+
+    Contrast (WCAG AA needs 4.5:1 for text):
+      primary saffron_deep on white = 6.6:1 (text buttons, focused fields)
+      navy on saffron container   = 7.1:1 (main action buttons, FAB)
+      green on white              = 4.6:1
+-->
+<resources>
+    <color name="role_primary">@color/saffron_deep</color>
+    <color name="role_on_primary">@color/white</color>
+    <color name="role_primary_container">@color/saffron</color>
+    <color name="role_on_primary_container">@color/chakra_navy</color>
+
+    <color name="role_secondary">@color/india_green</color>
+    <color name="role_on_secondary">@color/white</color>
+    <color name="role_secondary_container">#FFD6F5D0</color>
+    <color name="role_on_secondary_container">#FF0A3D06</color>
+
+    <color name="role_tertiary">@color/chakra_navy</color>
+    <color name="role_on_tertiary">@color/white</color>
+    <color name="role_tertiary_container">#FFDDE3FF</color>
+    <color name="role_on_tertiary_container">@color/chakra_navy_deep</color>
+
+    <color name="role_error">@color/error_light</color>
+    <color name="role_on_error">@color/white</color>
+    <color name="role_error_container">#FFFFDAD6</color>
+    <color name="role_on_error_container">#FF410002</color>
+
+    <color name="role_surface">@color/white</color>
+    <color name="role_on_surface">@color/ink</color>
+    <color name="role_surface_variant">@color/paper_tint</color>
+    <color name="role_on_surface_variant">@color/ink_soft</color>
+    <color name="role_surface_lowest">#FFFFFFFF</color>
+    <color name="role_surface_low">#FFF8F9FC</color>
+    <color name="role_surface_container">#FFF4F6FB</color>
+    <color name="role_surface_high">#FFEDF0F7</color>
+    <color name="role_surface_highest">#FFE6EAF3</color>
+    <color name="role_outline">@color/line_strong</color>
+    <color name="role_outline_variant">@color/line</color>
+    <color name="role_inverse_surface">@color/chakra_navy_deep</color>
+    <color name="role_inverse_on_surface">@color/white</color>
+    <color name="role_inverse_primary">@color/saffron</color>
+
+    <!-- The app bar / scoreboard "chakra" panel stays navy in both modes. -->
+    <color name="role_chakra_panel">@color/chakra_navy</color>
+</resources>

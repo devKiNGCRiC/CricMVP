@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The "tiranga hem": three thin bands (saffron / white / green) stacked like the flag.
+    It sits under the navy app bar, and later on the scoreboard and player cards.
+    A layer-list draws its items on top of each other; gravity + height place each band.
+    Total height 6dp (2dp per band). The view using it sets layout_height="6dp".
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="top" android:height="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/saffron" />
+        </shape>
+    </item>
+    <item android:gravity="center_vertical" android:height="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+        </shape>
+    </item>
+    <item android:gravity="bottom" android:height="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/india_green" />
+        </shape>
+    </item>
+</layer-list>

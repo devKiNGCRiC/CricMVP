@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Teko (Indian Type Foundry, SIL Open Font License; licence in assets/licenses).
+    A condensed, scoreboard-like face used for scores, overs and headings.
+    Both android: and app: attributes are set so it works on API 24-25 (via AppCompat) and 26+.
+-->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <font
+        android:font="@font/teko_medium"
+        android:fontStyle="normal"
+        android:fontWeight="500"
+        app:font="@font/teko_medium"
+        app:fontStyle="normal"
+        app:fontWeight="500" />
+    <font
+        android:font="@font/teko_semibold"
+        android:fontStyle="normal"
+        android:fontWeight="600"
+        app:font="@font/teko_semibold"
+        app:fontStyle="normal"
+        app:fontWeight="600" />
+</font-family>

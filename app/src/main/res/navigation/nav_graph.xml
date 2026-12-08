@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Navigation graph: the map of every screen (destination) and the arrows between them (actions).
+    Android Studio can show this file visually in the Design tab.
+    startDestination = the first screen when the app opens.
+    New screens (New match, Scoring, Scorecard...) are added here task by task.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.devking.cricmvp.ui.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" />
+
+</navigation>

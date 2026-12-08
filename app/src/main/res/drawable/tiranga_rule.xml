@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A short tricolour rule for the scoreboard: saffron | white | green, side by side (66dp wide). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="22dp" android:gravity="start|fill_vertical">
+        <shape><solid android:color="@color/saffron" /></shape>
+    </item>
+    <item android:width="22dp" android:gravity="center_horizontal|fill_vertical">
+        <shape><solid android:color="@color/white" /></shape>
+    </item>
+    <item android:width="22dp" android:gravity="end|fill_vertical">
+        <shape><solid android:color="@color/india_green" /></shape>
+    </item>
+</layer-list>

@@ -89,6 +89,15 @@ class MainActivity : AppCompatActivity() {
 
     /** Makes the app bar's Up arrow behave like Back. */
     override fun onSupportNavigateUp(): Boolean {
+        /*
+         * The toolbar's Up arrow should behave exactly like the system Back button, so a screen
+         * that intercepts Back (Scoring asks "Match saved, go to Home?") also catches Up.
+         * Every screen below Home is one step deep, so Back and Up go to the same place.
+         */
+        if (navController.previousBackStackEntry != null) {
+            onBackPressedDispatcher.onBackPressed()
+            return true
+        }
         // `||` works like Java: if navigateUp() returns false, ask the parent class.
         return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
     }

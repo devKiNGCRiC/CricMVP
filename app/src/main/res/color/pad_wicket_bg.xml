@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WICKET button: the theme's error colour (Material: destructive / important actions). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.38" android:color="?attr/colorError" android:state_enabled="false" />
+    <item android:color="?attr/colorError" />
+</selector>

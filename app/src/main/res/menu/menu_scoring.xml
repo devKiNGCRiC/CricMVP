@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overflow (⋮) menu on the scoring screen: rare actions stay out of the main button grid. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_retire"
+        android:title="@string/menu_retire"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_abandon"
+        android:title="@string/menu_abandon"
+        app:showAsAction="never" />
+</menu>

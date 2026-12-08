@@ -70,6 +70,8 @@ dependencies {
     // Jetpack Lifecycle (ViewModel, lifecycleScope / repeatOnLifecycle)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // SavedStateHandle: lets a ViewModel read its navigation arguments (matchId) and survive process death
+    implementation(libs.androidx.lifecycle.viewmodel.savedstate)
 
     // Room (SQLite). "ksp" means: run this as a code generator at compile time, don't ship it.
     implementation(libs.androidx.room.runtime)

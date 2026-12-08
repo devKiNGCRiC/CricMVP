@@ -12,6 +12,10 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 |---|---|---|
 | <img src="docs/screenshots/home-light.png" width="260" alt="Home screen in light mode"> | <img src="docs/screenshots/home-dark.png" width="260" alt="Home screen in dark mode"> | <img src="docs/screenshots/new-match-light.png" width="260" alt="New match setup screen"> |
 
+| Scoring a chase | After a wicket | Innings break |
+|---|---|---|
+| <img src="docs/screenshots/scoring-chase.png" width="260" alt="Scoring screen during a run chase, with target and required rate"> | <img src="docs/screenshots/scoring-new-batter.png" width="260" alt="New batter sheet after a wicket"> | <img src="docs/screenshots/scoring-innings-break.png" width="260" alt="Innings break card with the target"> |
+
 More screens will be added as they are built.
 
 ## Progress
@@ -24,8 +28,8 @@ More screens will be added as they are built.
 | Undo planner and wicket rules (Laws + house rules) | ✅ Done, 13 unit tests |
 | Room database and repository (4 tables, exported schema, cascade deletes) | ✅ Done, 4 instrumented tests |
 | New match screen (validation, steppers, house rules, scoring mode) | ✅ Done, 11 unit tests |
-| Scoring screen | ⏳ Next |
-| History and scorecard screens | Planned |
+| Scoring screen (ball-by-ball pad, sheets, undo, landscape, survives process death) | ✅ Done, 17 unit tests |
+| History and scorecard screens | ⏳ Next |
 | Player of the Match, player cards, Pro mode | Planned |
 | Release (icon, signing, privacy policy, CI) | Planned |
 
@@ -33,14 +37,14 @@ More screens will be added as they are built.
 
 - [x] Material 3 design system based on the Indian tricolour, with light and dark mode
 - [x] Match setup: team names, overs, players, who bats first, Basic or Pro mode
-- [ ] Ball-by-ball scoring: runs, wides, no-balls, byes, leg-byes, all wicket types, strike rotation, overs, target, result
-- [ ] Unlimited undo, including a wicket together with the batter who came in after it
-- [ ] Crash-safe: a match in progress resumes exactly where it stopped
+- [x] Ball-by-ball scoring: runs, wides, no-balls, byes, leg-byes, all wicket types, strike rotation, overs, target, result
+- [x] Unlimited undo, including a wicket together with the batter who came in after it
+- [x] Crash-safe: every ball is saved the moment it is tapped, and scoring survives rotation and the app being killed (a "Resume match" banner on Home comes next)
 - [ ] Match history and a full scorecard (batting, bowling, extras, fall of wickets)
 - [ ] **Player of the Match**: a transparent points formula, judged against each match's own scoring rate
 - [ ] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match
 - [ ] **Pro scoring mode**: tap where each shot went, and see a wagon wheel on the scorecard and cards
-- [ ] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch (chosen at match setup; applied while scoring)
+- [x] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch
 
 ## Tech stack
 
@@ -103,7 +107,7 @@ For example, a six is worth 6 + 2 = 8 points. If there's a tie on points, the pl
    ```
 3. Open the folder in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or a phone (Android 7.0+).
 
-Run the unit tests (51 so far, on the plain JVM, no emulator needed):
+Run the unit tests (68 so far, on the plain JVM, no emulator needed):
 
 ```bash
 ./gradlew test

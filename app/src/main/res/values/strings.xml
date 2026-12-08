@@ -51,6 +51,129 @@
     <!-- Action -->
     <string name="action_start_match">Start match</string>
 
-    <!-- Scoring (temporary until Task 7) -->
-    <string name="scoring_placeholder">Match %1$d saved. Ball-by-ball scoring is the next step.</string>
+    <!-- Result sentence (ui/common/ResultText.kt) -->
+    <string name="result_won_by_runs">%1$s won by %2$d runs</string>
+    <string name="result_won_by_one_run">%1$s won by 1 run</string>
+    <string name="result_won_by_wickets">%1$s won by %2$d wickets</string>
+    <string name="result_won_by_one_wicket">%1$s won by 1 wicket</string>
+    <string name="result_tied">Match tied</string>
+    <string name="result_abandoned">Abandoned</string>
+    <string name="result_in_progress">In progress</string>
+
+    <!-- Scoring: scoreboard -->
+    <string name="match_title">%1$s v %2$s</string>
+    <string name="innings_label">%1$s, innings %2$d</string>
+    <string name="score_format">%1$d/%2$d</string>
+    <string name="overs_format">%1$s / %2$d ov</string>
+    <string name="crr_format">CRR %1$.2f</string>
+    <string name="rrr_format">RRR %1$.2f</string>
+    <string name="target_format">Target %1$d</string>
+    <string name="need_format">Need %1$d from %2$d balls</string>
+    <string name="batter_figures">%1$d (%2$d)</string>
+    <string name="bowler_figures">%1$s-%2$d-%3$d-%4$d</string>
+    <string name="this_over_label">This over</string>
+    <string name="this_over_empty">New over</string>
+    <string name="on_strike">On strike</string>
+    <string name="cd_on_strike">%1$s, on strike</string>
+    <string name="bowling_label">Bowling</string>
+
+    <!-- Scoring: what to do next -->
+    <string name="prompt_openers">Pick the opening batters and bowler.</string>
+    <string name="prompt_batter">A batter is needed at the crease.</string>
+    <string name="prompt_bowler">Over done. Pick the next bowler.</string>
+    <string name="prompt_break">Innings break. %1$s need %2$d to win.</string>
+    <string name="action_pick_openers">Pick openers</string>
+    <string name="action_pick_batter">Pick batter</string>
+    <string name="action_pick_bowler">Pick bowler</string>
+    <string name="action_start_innings_two">Start second innings</string>
+    <string name="action_done">Back to Home</string>
+
+    <!-- Scoring: buttons -->
+    <string name="btn_wide">Wd</string>
+    <string name="btn_no_ball">Nb</string>
+    <string name="btn_bye">B</string>
+    <string name="btn_leg_bye">Lb</string>
+    <string name="btn_wicket">W</string>
+    <string name="btn_undo">Undo</string>
+    <string name="cd_wide">Wide</string>
+    <string name="cd_no_ball">No-ball</string>
+    <string name="cd_bye">Byes</string>
+    <string name="cd_leg_bye">Leg-byes</string>
+    <string name="cd_wicket">Wicket</string>
+
+    <!-- Scoring: sheets -->
+    <string name="sheet_openers_title">Openers</string>
+    <string name="sheet_striker">Facing first</string>
+    <string name="sheet_non_striker">Non-striker</string>
+    <string name="sheet_opening_bowler">Opening bowler</string>
+    <string name="sheet_bowler_title">Next bowler</string>
+    <string name="sheet_bowler_help">%1$s bowled the last over and can\'t bowl this one.</string>
+    <string name="sheet_batter_title">New batter</string>
+    <string name="sheet_batter_end">Goes to</string>
+    <string name="end_strike">Facing next ball</string>
+    <string name="end_non_strike">Non-striker\'s end</string>
+    <string name="sheet_wicket_title">Wicket</string>
+    <string name="sheet_wicket_ball">The ball was</string>
+    <string name="ball_legal">Fair ball</string>
+    <string name="ball_wide">Wide</string>
+    <string name="ball_no_ball">No-ball</string>
+    <string name="sheet_how_out">How out</string>
+    <string name="sheet_who_out">Who is out</string>
+    <string name="sheet_runs_completed">Runs completed before the run out</string>
+    <string name="sheet_fielder">Fielder (optional)</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_undo_last">Undo last ball</string>
+    <string name="wicket_bowled">Bowled</string>
+    <string name="wicket_caught">Caught</string>
+    <string name="wicket_one_tip">One-tip catch</string>
+    <string name="wicket_lbw">LBW</string>
+    <string name="wicket_run_out">Run out</string>
+    <string name="wicket_stumped">Stumped</string>
+    <string name="wicket_hit_wicket">Hit wicket</string>
+
+    <!-- Scoring: dialogs -->
+    <string name="extras_wide_title">Wide: runs taken</string>
+    <string name="extras_no_ball_title">No-ball: runs off the bat</string>
+    <string name="extras_bye_title">Byes</string>
+    <string name="extras_leg_bye_title">Leg-byes</string>
+    <string name="extras_wide_plain">Wide, no runs taken</string>
+    <string name="extras_no_ball_plain">No-ball, no runs</string>
+    <plurals name="extras_wide_plus">
+        <item quantity="one">Wide + %d run</item>
+        <item quantity="other">Wide + %d runs</item>
+    </plurals>
+    <plurals name="extras_no_ball_plus">
+        <item quantity="one">No-ball + %d run</item>
+        <item quantity="other">No-ball + %d runs</item>
+    </plurals>
+    <plurals name="extras_byes">
+        <item quantity="one">%d bye</item>
+        <item quantity="other">%d byes</item>
+    </plurals>
+    <plurals name="extras_leg_byes">
+        <item quantity="one">%d leg-bye</item>
+        <item quantity="other">%d leg-byes</item>
+    </plurals>
+    <plurals name="runs_count">
+        <item quantity="one">%d run</item>
+        <item quantity="other">%d runs</item>
+    </plurals>
+    <string name="extras_four">No-ball + four (boundary)</string>
+    <string name="extras_six">No-ball + six (boundary)</string>
+    <string name="menu_retire">Retire batter</string>
+    <string name="menu_abandon">Abandon match</string>
+    <string name="retire_title">Retire a batter</string>
+    <string name="retire_hurt_item">%1$s, retired hurt (can come back)</string>
+    <string name="retire_out_item">%1$s, retired out</string>
+    <string name="abandon_title">Abandon this match?</string>
+    <string name="abandon_message">It stays in your history, marked Abandoned. You can\'t score it again.</string>
+    <string name="abandon_confirm">Abandon</string>
+    <string name="leave_title">Match saved</string>
+    <string name="leave_message">Every ball is saved. Resume this match from Home.</string>
+    <string name="leave_confirm">Go to Home</string>
+    <string name="keep_scoring">Keep scoring</string>
+    <string name="undo_completed_title">Reopen the match?</string>
+    <string name="undo_completed_message">The result will be cleared until the match finishes again.</string>
+    <string name="undo_completed_confirm">Undo</string>
+    <string name="cancel">Cancel</string>
 </resources>

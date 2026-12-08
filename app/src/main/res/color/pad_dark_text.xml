@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navy text on the yellow and saffron buttons (contrast above 7:1). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.5" android:color="@color/chakra_navy_deep" android:state_enabled="false" />
+    <item android:color="@color/chakra_navy_deep" />
+</selector>

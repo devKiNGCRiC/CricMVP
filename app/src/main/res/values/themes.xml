@@ -145,4 +145,73 @@
         <item name="subtitleTextColor">@color/chakra_navy_light</item>
         <item name="navigationIconTint">@color/white</item>
     </style>
+
+    <!--
+        Scoring pad buttons. Material 3 button types by importance:
+        filled (4, 6, W) for the big moments, outlined for everyday runs and extras, tonal for Undo.
+        Teko numbers at 30sp read at arm's length on a sunny ground.
+    -->
+    <style name="Widget.CricMVP.PadButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_rowWeight">1</item>
+        <item name="android:layout_gravity">fill</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.CricMVP.HeadlineMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.CricMVP.Medium</item>
+    </style>
+    <style name="Widget.CricMVP.PadButton.Extra">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+    <style name="Widget.CricMVP.PadButton.Filled" parent="Widget.Material3.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_rowWeight">1</item>
+        <item name="android:layout_gravity">fill</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.CricMVP.HeadlineMedium</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.CricMVP.Medium</item>
+    </style>
+    <style name="Widget.CricMVP.PadButton.Filled.Four">
+        <item name="backgroundTint">@color/pad_four_bg</item>
+        <item name="android:textColor">@color/pad_dark_text</item>
+    </style>
+    <style name="Widget.CricMVP.PadButton.Filled.Six">
+        <item name="backgroundTint">@color/pad_six_bg</item>
+        <item name="android:textColor">@color/pad_dark_text</item>
+    </style>
+    <style name="Widget.CricMVP.PadButton.Filled.Wicket">
+        <item name="backgroundTint">@color/pad_wicket_bg</item>
+        <item name="android:textColor">?attr/colorOnError</item>
+    </style>
+    <style name="Widget.CricMVP.PadButton.Undo" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_rowWeight">1</item>
+        <item name="android:layout_gravity">fill</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.CricMVP.LabelLarge</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.CricMVP.Medium</item>
+    </style>
+
+    <!-- Text on the navy scoreboard -->
+    <style name="TextAppearance.CricMVP.Scoreboard.Label" parent="TextAppearance.CricMVP.LabelLarge">
+        <item name="android:textColor">@color/chakra_navy_light</item>
+    </style>
+    <style name="TextAppearance.CricMVP.Scoreboard.Stat" parent="TextAppearance.CricMVP.LabelLarge">
+        <item name="android:textColor">@color/white</item>
+    </style>
 </resources>

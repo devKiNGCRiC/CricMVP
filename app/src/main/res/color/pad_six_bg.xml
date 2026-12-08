@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SIX button: saffron, the brand's loudest colour for cricket's loudest shot. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.38" android:color="@color/ball_six" android:state_enabled="false" />
+    <item android:color="@color/ball_six" />
+</selector>

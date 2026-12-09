@@ -8,7 +8,7 @@ CricMVP works fully offline on one phone. Every ball is saved the moment you tap
 
 No account, no ads, no internet permission: your matches stay on your phone ([privacy policy](docs/privacy-policy.md)).
 
-> **Status:** feature complete and release-ready (signed App Bundle, R8, CI). Google Play listing coming soon.
+> **Status:** v1.0 complete and release-ready (signed App Bundle, R8, CI). Google Play listing coming soon.
 
 ## Screenshots
 
@@ -52,7 +52,7 @@ No account, no ads, no internet permission: your matches stay on your phone ([pr
 | Shareable player cards (1080 × 1350 image, shared through the system share sheet) | ✅ Done, 7 unit tests |
 | Pro mode: shot zones, wagon wheels, which stump was hit | ✅ Done, 23 unit tests + 1 instrumented test |
 | Release: adaptive + themed icon, About screen, release signing, R8, privacy policy, GitHub Actions CI | ✅ Done |
-| Final end-to-end verification | ⏳ Next |
+| Final end-to-end verification: clean build, lint, process death ("Don't keep activities"), dark mode on every screen, TalkBack labels | ✅ Done |
 
 ## Features
 
@@ -66,6 +66,7 @@ No account, no ads, no internet permission: your matches stay on your phone ([pr
 - [x] **Player action cards**: a shareable card for every player, with a gold card and points breakdown for the Player of the Match. Each card is drawn offscreen at a fixed 1080 × 1350, the 4:5 shape WhatsApp status and Instagram show in full, and shared as a PNG to any app
 - [x] **Pro scoring mode**: after each scoring shot or catch, tap where the ball went on a field split into eight zones (or skip). Every batter gets a wagon wheel on the scorecard, and the shareable cards carry a mini one. Bowled and LBW can record which stump was hit. The zone picker works with TalkBack
 - [x] **Gully house rules**: last man stands, no LBW, one-tip-one-hand catch
+- [x] **Accessible and dark-mode ready**: every scoring button has a spoken TalkBack label, and every screen is designed for both light and dark mode
 
 ## Tech stack
 

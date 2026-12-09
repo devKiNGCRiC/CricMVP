@@ -68,12 +68,15 @@
     <string name="crr_format">CRR %1$.2f</string>
     <string name="rrr_format">RRR %1$.2f</string>
     <string name="target_format">Target %1$d</string>
-    <string name="need_format">Need %1$d from %2$d balls</string>
+    <!-- Plural on the BALLS left, so the last ball reads "Need 4 from 1 ball". -->
+    <plurals name="need_format">
+        <item quantity="one">Need %1$d from %2$d ball</item>
+        <item quantity="other">Need %1$d from %2$d balls</item>
+    </plurals>
     <string name="batter_figures">%1$d (%2$d)</string>
     <string name="bowler_figures">%1$s-%2$d-%3$d-%4$d</string>
     <string name="this_over_label">This over</string>
     <string name="this_over_empty">New over</string>
-    <string name="on_strike">On strike</string>
     <string name="cd_on_strike">%1$s, on strike</string>
     <string name="bowling_label">Bowling</string>
 
@@ -95,6 +98,13 @@
     <string name="btn_leg_bye">Lb</string>
     <string name="btn_wicket">W</string>
     <string name="btn_undo">Undo</string>
+    <!-- What TalkBack says for the run buttons (their text is only a digit). -->
+    <string name="cd_run_0">Dot ball, no run</string>
+    <string name="cd_run_1">1 run</string>
+    <string name="cd_run_2">2 runs</string>
+    <string name="cd_run_3">3 runs</string>
+    <string name="cd_run_4">Four</string>
+    <string name="cd_run_6">Six</string>
     <string name="cd_wide">Wide</string>
     <string name="cd_no_ball">No-ball</string>
     <string name="cd_bye">Byes</string>

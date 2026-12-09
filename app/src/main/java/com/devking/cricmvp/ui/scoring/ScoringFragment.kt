@@ -219,7 +219,8 @@ class ScoringFragment : Fragment() {
         need.isVisible = chasing
         if (chasing) {
             rrr.text = getString(R.string.rrr_format, runRate(needed, ballsLeft))
-            need.text = getString(R.string.need_format, needed, ballsLeft)
+            // getQuantityString picks "ball" or "balls" from ballsLeft (the 2nd argument), then formats.
+            need.text = resources.getQuantityString(R.plurals.need_format, ballsLeft, needed, ballsLeft)
         }
     }
 
